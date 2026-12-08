@@ -9,6 +9,9 @@ services:
       - "80:8000"         # this machine's port 80 to the server's 8000; change the first number for another port
     volumes:
       - ratings:/data
+    environment:          # the administrator's login, from the file .env next to this one (never in git)
+      ADMIN_USER: ${ADMIN_USER:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     restart: unless-stopped
 
 volumes:

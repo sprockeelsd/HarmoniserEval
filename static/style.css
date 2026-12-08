@@ -35,3 +35,23 @@ textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 12px
 #status.error { color: #b00020; }
 
 @media (max-width: 720px) { #choices { grid-template-columns: 1fr; } }
+
+/* The administrator page (admin/) */
+.admin header { align-items: baseline; }
+.admin header a, .admin header button.link { font-size: .9rem; color: #555; margin-left: 14px; }
+.admin h2 { font-size: 1.05rem; font-weight: 600; margin: 30px 0 6px; }
+.admin form { display: grid; gap: 12px; max-width: 320px; }
+.admin label { display: grid; gap: 4px; color: #555; font-size: .95rem; }
+.admin input { font: inherit; color: #222; padding: 6px 10px; border: 1px solid #bbb; border-radius: 6px; }
+.admin button.primary { justify-self: start; font: inherit; padding: 6px 16px; border: 1px solid #222; border-radius: 4px;
+  background: #222; color: #fff; cursor: pointer; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .row:hover .hit { fill: #f4f4f4; fill-opacity: 1; }
+.admin table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.admin th, .admin td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid #e7e7e7; }
+.admin th { font-weight: 600; color: #555; }
+.admin .number { text-align: right; font-variant-numeric: tabular-nums; }
+.admin .code { font-family: ui-monospace, Menlo, monospace; font-size: .85rem; }
+.admin .time { color: #666; white-space: nowrap; }
+.admin td.comment { white-space: pre-wrap; max-width: 380px; }
+.admin td button.link { margin-left: 0; }

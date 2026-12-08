@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Harmonisation rating: administrator</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="admin">
+<main>
+  <p id="loading" class="legend">Loading…</p>
+
+  <section id="login" hidden>
+    <h1>Administrator</h1>
+    <form id="login-form">
+      <label>Login <input id="user" name="username" autocomplete="username" required></label>
+      <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="primary">Log in</button>
+    </form>
+    <p id="login-error" class="error"></p>
+  </section>
+
+  <section id="dashboard" hidden>
+    <header>
+      <h1>Ratings</h1>
+      <span>
+        <button id="refresh" class="link">Refresh</button>
+        <a id="download" href="../api/admin/ratings.csv">Download ratings.csv</a>
+        <button id="logout" class="link">Log out</button>
+      </span>
+    </header>
+    <p id="totals"></p>
+    <p class="legend">For each system: the mean rating (dot) and one standard deviation either side (line), from 1 (bad)
+      to 5 (very good); then the same as figures, and the number of ratings. Point at a row for the count of each
+      rating. Over all melodies, a system's default and info runs are shown apart where they differ on some melody; a
+      harmonisation that both runs gave counts for both.</p>
+
+    <h2>All melodies</h2>
+    <div id="chart-all" class="chart"></div>
+    <div id="charts-pieces"></div>
+
+    <h2>Participants</h2>
+    <p id="no-participants" class="legend" hidden>No ratings yet.</p>
+    <table id="participants">
+      <thead><tr><th>Participant</th><th class="number">Rated</th><th class="number">Comments</th><th>Last activity</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <section id="person" hidden>
+      <h2 id="person-title"></h2>
+      <table id="person-ratings">
+        <thead><tr><th>Melody</th><th>Harmonisation</th><th>Rating</th><th>Comment</th><th>Time</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </section>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

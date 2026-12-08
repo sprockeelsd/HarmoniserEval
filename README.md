@@ -74,12 +74,37 @@ that: `server.py`, `key.json` and `static/` are the whole site.
 
 Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT licence in `static/abcjs-LICENSE.md`).
 
+## The administrator page
+
+`/admin/` shows the results so far, after a login:
+- for each melody, and over all of them, every system's mean rating with its standard deviation, as a chart and as
+  figures, with the number of ratings. The scores are very good 5, good 4, average 3, below average 2, bad 1. Over all
+  melodies, a system's default and info runs are shown apart when they differ on some melody, and a harmonisation that
+  both runs gave counts for both, as in the comparison's tables;
+- every participant (their anonymous code), with how many harmonisations they rated, and all their ratings and
+  comments;
+- a link to download `ratings.csv`.
+
+The login is set on the server, never in git, by two environment variables, `ADMIN_USER` and `ADMIN_PASSWORD`. Without
+them the page is disabled. To run the site with them here:
+
+```
+ADMIN_USER=<login> ADMIN_PASSWORD=<password> python3 server.py
+```
+
+With Docker, they go in a file `.env` in this folder (see below). The page's code (`static/admin/`) is public, but its
+data comes only with the session cookie that the login sets (8 hours; a restart of the server ends it). After 10 failed
+logins in 10 minutes, the server refuses logins for the rest of those 10 minutes. Without HTTPS the password crosses the
+network unencrypted.
+
 ## Running it with Docker
 
 On a server, such as the university's virtual machine, `compose.yaml` runs the site in a container. Docker installs on
-any Linux machine with `curl -fsSL https://get.docker.com | sh`. Then, in this folder:
+any Linux machine with `curl -fsSL https://get.docker.com | sh`. Then, in this folder, the administrator's login
+(once; replace the two values) and the site:
 
 ```
+printf 'ADMIN_USER=%s\nADMIN_PASSWORD=%s\n' '<login>' '<password>' > .env
 docker compose up -d --build
 ```
 
@@ -88,8 +113,9 @@ docker compose up -d --build
 - It starts again by itself after a crash or a reboot.
 - The ratings are in the Docker volume `ratings` (`/data/ratings.csv` in the container), not in this folder, so they
   survive rebuilds and updates. `docker compose down -v` would delete them: never add `-v`.
-- After a change: `git pull && docker compose up -d --build`.
-- A copy of the ratings, on the machine: `docker compose exec -T rating cat /data/ratings.csv > ratings-copy.csv`.
+- After a change, or a new login in `.env`: `git pull && docker compose up -d --build`.
+- A copy of the ratings: the administrator page's download link, or on the machine
+  `docker compose exec -T rating cat /data/ratings.csv > ratings-copy.csv`.
   From another computer: `ssh <machine> "cd HarmoniserEval && docker compose exec -T rating cat /data/ratings.csv" >
   ratings.csv`.
 - `docker compose ps` says whether it runs; `docker compose logs` shows the saves and errors (without addresses).

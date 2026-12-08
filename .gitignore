@@ -4,3 +4,5 @@ ratings.csv
 ratings.tmp
 .DS_Store
 __pycache__/
+# The administrator's login (ADMIN_USER, ADMIN_PASSWORD), read by docker compose: kept off GitHub.
+.env

@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
 """Serves the rating site and records the ratings (see README.md).
 
-- GET  /                      the site (static/)
+- GET  /                            the site (static/)
 - GET  /api/ratings?participant=X   {harmonisation id: {"rating", "comment"}} already given by participant X
 - POST /api/rate                    {"participant", "harmonisation", "rating" and/or "comment"}: records what is given,
                                     in place of that participant's earlier rating or comment of the same harmonisation
+
+The administrator page (static/admin/, at /admin/) shows the results. Its data needs a login, set by the ADMIN_USER and
+ADMIN_PASSWORD environment variables; without them it is disabled.
+- POST /api/admin/login             {"user", "password"}: starts a session, kept in a cookie. After 10 failed logins in
+                                    10 minutes, no login is accepted until the oldest of them is 10 minutes old.
+- POST /api/admin/logout
+- GET  /api/admin/data              the pieces, the system and run of every harmonisation, and every rating
+- GET  /api/admin/ratings.csv       the ratings file, to download
 
 Participants are anonymous: the id is a random code the browser makes on the first visit (static/app.js). Nothing else
 identifies them; in particular no IP address is stored or logged.
@@ -19,13 +27,18 @@ Python 3 standard library only. Usage: python3 server.py [--port 8000] [--host 1
 """
 import argparse
 import csv
+import hmac
 import json
 import os
 import re
+import secrets
 import sys
 import threading
+import time
+from collections import deque
 from datetime import datetime, timezone
 from http import HTTPStatus
+from http.cookies import CookieError, SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -38,9 +51,20 @@ CHOICES = ('very good', 'good', 'average', 'below average', 'bad')
 MAX_COMMENT = 5000
 PARTICIPANT = re.compile(r'[0-9a-f]{16,64}')
 
+ADMIN_USER = os.environ.get('ADMIN_USER', '')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', '')
+SESSION_SECONDS = 8 * 3600
+MAX_FAILURES = 10  # failed logins accepted in FAILURE_WINDOW seconds
+FAILURE_WINDOW = 600
+
 with open(HERE / 'key.json') as f:
     KEY = json.load(f)
-LOCK = threading.Lock()
+with open(STATIC / 'pieces.json') as f:
+    PIECES = [{'id': piece['id'], 'key': piece['key']} for piece in json.load(f)['pieces']]
+LOCK = threading.Lock()  # the ratings file
+ADMIN_LOCK = threading.Lock()  # SESSIONS and FAILURES
+SESSIONS = {}  # session token -> time.monotonic() at which it ends; in memory only: a restart logs the administrator out
+FAILURES = deque()  # time.monotonic() of each recent failed login
 
 
 def read_ratings():
@@ -74,16 +98,22 @@ def record(participant, harmonisation, changes):
         os.replace(temporary, RATINGS)
 
 
+def admin_enabled():
+    return bool(ADMIN_USER and ADMIN_PASSWORD)
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(STATIC), **kwargs)
 
-    def send_json(self, status, body):
+    def send_json(self, status, body, cookie=None):
         data = json.dumps(body).encode()
         self.send_response(status)
         self.send_header('Content-Type', 'application/json')
         self.send_header('Content-Length', str(len(data)))
         self.send_header('Cache-Control', 'no-store')
+        if cookie is not None:
+            self.send_header('Set-Cookie', cookie)
         self.end_headers()
         self.wfile.write(data)
 
@@ -95,6 +125,11 @@ class Handler(SimpleHTTPRequestHandler):
     def list_directory(self, path):
         self.send_error(HTTPStatus.NOT_FOUND)
 
+    def read_body(self):
+        """The request's JSON body (at most 10 kB); ValueError if it is not JSON."""
+        length = max(0, min(int(self.headers.get('Content-Length', 0)), 10000))
+        return json.loads(self.rfile.read(length))
+
     def do_GET(self):
         url = urlparse(self.path)
         if url.path == '/api/ratings':
@@ -104,15 +139,29 @@ class Handler(SimpleHTTPRequestHandler):
             given = {r['harmonisation']: {'rating': r['rating'], 'comment': r.get('comment', '')}
                      for r in read_ratings() if r['participant'] == participant}
             return self.send_json(HTTPStatus.OK, given)
+        if url.path.startswith('/api/admin/'):
+            if not admin_enabled():
+                return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': 'no administrator login is set up'})
+            if not self.logged_in():
+                return self.send_json(HTTPStatus.UNAUTHORIZED, {'error': 'login required'})
+            return self.admin_get(url.path)
         if url.path.startswith('/api/'):
             return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
         return super().do_GET()
 
     def do_POST(self):
-        if urlparse(self.path).path != '/api/rate':
-            return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
+        path = urlparse(self.path).path
+        if path == '/api/rate':
+            return self.rate()
+        if path in ('/api/admin/login', '/api/admin/logout'):
+            if not admin_enabled():
+                return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': 'no administrator login is set up'})
+            return self.admin_login() if path == '/api/admin/login' else self.admin_logout()
+        return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
+
+    def rate(self):
         try:
-            body = json.loads(self.rfile.read(min(int(self.headers.get('Content-Length', 0)), 10000)))
+            body = self.read_body()
             participant = body['participant']
             harmonisation = body['harmonisation']
             changes = {k: body[k] for k in ('rating', 'comment') if k in body}
@@ -125,6 +174,79 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
         record(participant, harmonisation, changes)
         return self.send_json(HTTPStatus.OK, {'ok': True})
+
+    # The administrator: a session token in a cookie that only the administrator's API receives, which scripts cannot
+    # read (HttpOnly) and which other sites' pages cannot send (SameSite=Strict).
+
+    def session_cookie(self, token, seconds):
+        secure = '; Secure' if self.headers.get('X-Forwarded-Proto') == 'https' else ''  # behind an HTTPS proxy
+        return f'admin={token}; Path=/api/admin/; Max-Age={seconds}; HttpOnly; SameSite=Strict{secure}'
+
+    def session_token(self):
+        try:
+            cookie = SimpleCookie(self.headers.get('Cookie', ''))
+        except CookieError:
+            return ''
+        return cookie['admin'].value if 'admin' in cookie else ''
+
+    def logged_in(self):
+        token = self.session_token()
+        now = time.monotonic()
+        with ADMIN_LOCK:
+            for ended in [t for t, end in SESSIONS.items() if end <= now]:
+                del SESSIONS[ended]
+            return bool(token) and token in SESSIONS
+
+    def admin_login(self):
+        try:
+            body = self.read_body()
+            user, password = body['user'], body['password']
+        except (ValueError, KeyError, TypeError):
+            return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
+        if not isinstance(user, str) or not isinstance(password, str):
+            return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
+        now = time.monotonic()
+        token = None
+        with ADMIN_LOCK:
+            while FAILURES and FAILURES[0] <= now - FAILURE_WINDOW:
+                FAILURES.popleft()
+            if len(FAILURES) >= MAX_FAILURES:
+                status = HTTPStatus.TOO_MANY_REQUESTS
+            elif (hmac.compare_digest(user.encode(), ADMIN_USER.encode())
+                  & hmac.compare_digest(password.encode(), ADMIN_PASSWORD.encode())):
+                token = secrets.token_urlsafe(32)
+                SESSIONS[token] = now + SESSION_SECONDS
+                status = HTTPStatus.OK
+            else:
+                FAILURES.append(now)
+                status = HTTPStatus.UNAUTHORIZED
+        if token:
+            return self.send_json(status, {'ok': True}, self.session_cookie(token, SESSION_SECONDS))
+        error = 'too many failed logins: try again later' if status == HTTPStatus.TOO_MANY_REQUESTS else 'wrong login'
+        return self.send_json(status, {'error': error})
+
+    def admin_logout(self):
+        token = self.session_token()
+        with ADMIN_LOCK:
+            SESSIONS.pop(token, None)
+        return self.send_json(HTTPStatus.OK, {'ok': True}, self.session_cookie('', 0))
+
+    def admin_get(self, path):
+        if path == '/api/admin/data':
+            harmonisations = {h: {k: entry[k] for k in ('piece', 'system', 'run')} for h, entry in KEY.items()}
+            return self.send_json(HTTPStatus.OK, {'pieces': PIECES, 'harmonisations': harmonisations,
+                                                  'ratings': read_ratings()})
+        if path == '/api/admin/ratings.csv':
+            data = RATINGS.read_bytes() if RATINGS.exists() else (','.join(COLUMNS) + '\r\n').encode()
+            self.send_response(HTTPStatus.OK)
+            self.send_header('Content-Type', 'text/csv; charset=utf-8')
+            self.send_header('Content-Disposition', 'attachment; filename="ratings.csv"')
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(data)
+            return None
+        return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
 
     def log_message(self, format, *args):
         """Saves and errors only, and without the client's address (the participants are anonymous)."""
@@ -145,6 +267,8 @@ def main():
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f'Rating site: http://{"localhost" if args.host in ("127.0.0.1", "0.0.0.0") else args.host}:{args.port}/'
           f'  (ratings go to {RATINGS}; Ctrl+C to stop)', flush=True)
+    print(f'Administrator page: /admin/, login {ADMIN_USER}' if admin_enabled()
+          else 'Administrator page disabled: set ADMIN_USER and ADMIN_PASSWORD to enable it', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
