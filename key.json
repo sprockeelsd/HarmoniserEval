@@ -1,0 +1,176 @@
+{
+ "2dc77068a4": {
+  "piece": "K279",
+  "system": "Composer",
+  "run": "",
+  "chords": "1:1 I 2:1 II 2:3 V7 2:3.5 I 2:4 II 2:4.5 V 3:1 I 4:1 II 4:3 V7 4:3.5 I 4:4 II 4:4.5 V 5:1 I 5:3 V 6:2 V7 6:3 I 7:2 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 VII°7/VI 10:4 VI 11:1 I 11:3 IV 12:1 I64 12:2 V7 12:3 I"
+ },
+ "acf5251b6f": {
+  "piece": "K279",
+  "system": "Harmoniser",
+  "run": "default",
+  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 I 11:3 IV 12:1 I"
+ },
+ "885194f4cb": {
+  "piece": "K279",
+  "system": "Harmoniser",
+  "run": "info",
+  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 I 11:3 IV 12:1 I64 12:2 V 12:3 I"
+ },
+ "0ad1c5bc9b": {
+  "piece": "K279",
+  "system": "AutoHarmonizer",
+  "run": "default, info",
+  "chords": "1:1 I 2:1 IV 3:1 I 4:1 IV 7:1 I 10:1 IV 11:1 I 11:3 IV"
+ },
+ "c0196612e3": {
+  "piece": "K279",
+  "system": "AccoMontage2",
+  "run": "default, info",
+  "chords": "1:1 I 2:1 II 3:1 IV 5:1 I 6:1 IV 7:1 V 8:1 I 10:1 IV 11:1 V 12:1 I"
+ },
+ "b3675f3dba": {
+  "piece": "K279",
+  "system": "ContextVectors",
+  "run": "default, info",
+  "chords": "1:1 I 1:3 V7 2:1 I 2:3 VII 3:1 I 3:3 V7 4:1 I 4:3 VII 5:1 I 5:3 VII°/II 6:4 VI 8:1 IV 8:3 I 10:1 IV 12:3 I"
+ },
+ "2d2e5113f2": {
+  "piece": "K279",
+  "system": "Random",
+  "run": "run-420",
+  "chords": "1:1 VI 1:3 VII 2:1 III 3:1 I 4:3 V 5:1 IV 6:1 VII 7:1 V 7:3 III 10:1 VI 10:3 I 11:1 IV 12:3 VI"
+ },
+ "10f840f949": {
+  "piece": "K284",
+  "system": "Composer",
+  "run": "",
+  "chords": "1:1 I 2:3 VI 3:1 II 3:2 I 3:3 VI 3:4 V 4:3.5 I64 5:1.5 V 5:3.5 I64 6:1.5 V 6:3.5 I64 7:1 V7 9:1 I 9:3 VII 9:4 V7/IV 10:1 IV 10:2 V7 10:3 I 11:3 VII 11:4 I 12:1 IV 12:3 I 13:1 II7 14:1 V7/IV 15:1 IV 16:1 Aug6 17:1 V"
+ },
+ "641f1b88e6": {
+  "piece": "K284",
+  "system": "Harmoniser",
+  "run": "default",
+  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 V 4:1 I 5:1 V 5:3 I 6:1 V 6:3 I 7:3 V 7:4 I 8:1 VI 8:3 I 9:1 V7/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
+ },
+ "151b26408c": {
+  "piece": "K284",
+  "system": "Harmoniser",
+  "run": "info",
+  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 II 4:1 V 4:3 I 5:1 V 5:3 I 6:1 V 6:3 I 7:1 II 8:1 V 9:1 I 9:3 V 9:4 V7/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
+ },
+ "78480d9306": {
+  "piece": "K284",
+  "system": "AutoHarmonizer",
+  "run": "default, info",
+  "chords": "1:1 IV 2:1 I 2:3 IV 3:1 V7 3:3 I 5:2 V 7:1 IV 8:1 V 9:1 I 10:1 IV 10:3 I 12:1 IV 12:3 I 15:1 IV"
+ },
+ "1a18cfdf99": {
+  "piece": "K284",
+  "system": "AccoMontage2",
+  "run": "default, info",
+  "chords": "1:1 IV 2:1 V 2:2 VI 3:1 I 5:1 VI 6:1 V 7:1 I 8:1 IV 9:1 I 10:1 IV 11:1 V 12:1 I 13:1 VI 14:1 III 15:1 IV 16:1 I 17:1 VI"
+ },
+ "4e7dccee76": {
+  "piece": "K284",
+  "system": "ContextVectors",
+  "run": "default, info",
+  "chords": "1:1 I 2:3 VI 3:1 VII 4:1 I 5:1 III 6:1 V 7:1 II 8:1 V 8:4 V7 9:1 I 10:1 II 10:3 VI 11:1 III 12:1 IV 12:3 I 13:1 V 14:1 I 15:1 IV 16:1 V/V 16:1.25 V7/V 17:1 V"
+ },
+ "952084ce92": {
+  "piece": "K284",
+  "system": "Random",
+  "run": "run-010",
+  "chords": "1:1 IV 2:1 VI 2:3 III 3:1 II 4:1 VII 5:1 IV 5:3 V 6:1 I 7:1 II 8:1 III 8:3 V 9:1 VII 10:1 III 10:3 VI 11:1 IV 12:1 I 13:1 VII 14:3 II 16:1 I 16:3 IV 17:1 VII"
+ },
+ "db48210071": {
+  "piece": "K310",
+  "system": "Composer",
+  "run": "",
+  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:2 IV7 6:3 VII 7:1 III 7:2 III7 7:3 VI 8:2 II 8:3 I64 8:4 V7 9:1 I"
+ },
+ "4aadc19e98": {
+  "piece": "K310",
+  "system": "Harmoniser",
+  "run": "default, info",
+  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:3 VII 7:1 III 7:3 VI 8:2 II 8:3 I64 8:4 V7 9:1 I"
+ },
+ "3933dc5310": {
+  "piece": "K310",
+  "system": "AutoHarmonizer",
+  "run": "default, info",
+  "chords": "1:1 III 2:1 V7 3:1 I 4:1 V7 5:1 I 8:1 VI"
+ },
+ "0f0e0692cf": {
+  "piece": "K310",
+  "system": "AccoMontage2",
+  "run": "default, info",
+  "chords": "1:1 I 2:1 VII 3:1 I 4:1 IV 5:1 I 6:1 VII 7:1 I 8:1 IV 9:1 I"
+ },
+ "daaf039e45": {
+  "piece": "K310",
+  "system": "ContextVectors",
+  "run": "default, info",
+  "chords": "1:1 I 2:1 V 2:4 V7 3:1 I 4:1 V 4:4 V7 5:1 I 7:1 ♯VIIm 8:1 VI 9:1 V"
+ },
+ "c816ee4667": {
+  "piece": "K310",
+  "system": "Random",
+  "run": "run-254",
+  "chords": "1:1 V 1:3 VII° 3:3 III 4:1 V 5:1 II 5:3 V 6:1 I 7:1 II 8:3 IV 9:1 II"
+ },
+ "934781b47d": {
+  "piece": "Mendelssohn",
+  "system": "Composer",
+  "run": "",
+  "chords": "3:1 I 3:2 V7 3:3 I 3:4 V7/V 4:1 V 4:2 V7/V 4:3 V 4:4 V7/II 5:1 II7 5:2 V7 5:3 I 5:4 IV 6:1 I64 6:3 V"
+ },
+ "2deb0b478f": {
+  "piece": "Mendelssohn",
+  "system": "Harmoniser",
+  "run": "default",
+  "chords": "3:1 I 4:1 V 5:1 V7 5:3 I 5:4 IV 6:1 I"
+ },
+ "ed484549e6": {
+  "piece": "Mendelssohn",
+  "system": "Harmoniser",
+  "run": "info",
+  "chords": "3:1 I 3:2 V7/VI 3:3 VI 3:4 V7/V 4:1 V 4:2 V7/V 4:3 V 4:4 VI 5:1 II 5:2 V 5:3 I 5:4 II 6:1 I64 6:3 V"
+ },
+ "bb71c0cd57": {
+  "piece": "Mendelssohn",
+  "system": "AutoHarmonizer",
+  "run": "default",
+  "chords": "3:1 I 4:1 V 6:1 I"
+ },
+ "01e36ead10": {
+  "piece": "Mendelssohn",
+  "system": "AutoHarmonizer",
+  "run": "info",
+  "chords": "3:1 I 4:1 V 5:1 I 6:1 V"
+ },
+ "a6c2e8d459": {
+  "piece": "Mendelssohn",
+  "system": "AccoMontage2",
+  "run": "default, info",
+  "chords": "3:1 I 4:1 VI 5:1 I 6:1 VI"
+ },
+ "6579adc143": {
+  "piece": "Mendelssohn",
+  "system": "ContextVectors",
+  "run": "default",
+  "chords": "3:1 I 4:1 V 5:1 V7 5:3 I 6:1 VI 6:3 II"
+ },
+ "de148bb152": {
+  "piece": "Mendelssohn",
+  "system": "ContextVectors",
+  "run": "info",
+  "chords": "3:1 I 4:1 V 5:1 V7 5:3 I 5:4 V7 6:1 I 6:3 V"
+ },
+ "b95c24dbe1": {
+  "piece": "Mendelssohn",
+  "system": "Random",
+  "run": "run-119",
+  "chords": "3:1 IV 3:3 VI 4:1 VII 4:3 II 5:1 VII 5:3 V 6:1 I 6:3 II"
+ }
+}

@@ -1,0 +1,6 @@
+# The collected ratings are data, written by the server where it runs: kept out of git (they would conflict with every
+# pull on the server, and must not be published). Back them up separately.
+ratings.csv
+ratings.tmp
+.DS_Store
+__pycache__/

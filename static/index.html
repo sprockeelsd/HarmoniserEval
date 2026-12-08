@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonisation rating</title>
+<link rel="stylesheet" href="style.css">
+<script src="abcjs-basic-min.js"></script>
+</head>
+<body>
+<main>
+  <section id="start">
+    <h1>Harmonisation rating</h1>
+    <p>You will see <span id="n-pieces">a few</span> melodies, each harmonised in several ways
+      (<span id="n-items">some</span> harmonisations in all), one at a time and in random order.
+      Please rate each harmonisation; you can also explain your rating in a comment.</p>
+    <p class="legend">Chords are Roman numerals in the key of the piece, written below the melody where the chord
+      changes. A chord has the key's own quality unless one is written. In major, II, III and VI are minor and VII is
+      diminished. In minor, I and IV are minor, II is diminished, and III, V, VI and VII are major (VII° is the
+      leading-tone chord). 7 is the key's seventh chord on that degree (II7 in major is a minor seventh). An applied
+      chord has the qualities of the key of the chord it leads to: V7/IV is the dominant seventh of IV, VII°/II the
+      leading-tone triad of II. I64 is the cadential six-four; N.C. means no chord.</p>
+    <p class="legend">Your answers are anonymous. This browser keeps a random code, so that you can stop and continue
+      later; no name or other information is asked or stored.</p>
+    <button id="start-button" class="primary" disabled>Start</button>
+    <button id="new-participant" class="link" hidden>Someone else rated in this browser: start as a new participant</button>
+    <p id="start-error" class="error"></p>
+  </section>
+
+  <section id="rate" hidden>
+    <header><span id="where"></span><span id="progress"></span></header>
+    <div id="score"></div>
+    <p class="legend small" id="mode-legend"></p>
+    <div id="choices">
+      <button data-rating="very good"><b>Very good</b><span>few mistakes at most</span></button>
+      <button data-rating="good"><b>Good</b></button>
+      <button data-rating="average"><b>Average</b><span>not great but not terrible</span></button>
+      <button data-rating="below average"><b>Below average</b></button>
+      <button data-rating="bad"><b>Bad</b><span>it does not make sense</span></button>
+    </div>
+    <textarea id="comment" rows="2" maxlength="5000" placeholder="Comment (optional): why this rating?"></textarea>
+    <nav>
+      <button id="prev">← Previous</button>
+      <span id="status"></span>
+      <button id="next" class="primary">Next →</button>
+    </nav>
+  </section>
+
+  <section id="done" hidden>
+    <h1>Thank you</h1>
+    <p id="done-text"></p>
+    <button id="review">Review</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
