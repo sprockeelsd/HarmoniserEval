@@ -14,8 +14,8 @@ sees them): participant, piece, harmonisation, system, run, rating, comment, tim
 empty where the participant only wrote a comment. Files from before the ids (a "rater" column) are read as they are and
 written back with the new header.
 
-Python 3 standard library only. Usage: python3 server.py [--port 8000] [--host 127.0.0.1]
-(--host 0.0.0.0 lets other machines of the local network open it.)
+Python 3 standard library only. Usage: python3 server.py [--port 8000] [--host 127.0.0.1] [--ratings ratings.csv]
+(--host 0.0.0.0 lets other machines open it; --ratings puts the ratings file elsewhere, as the Docker image does.)
 """
 import argparse
 import csv
@@ -133,13 +133,18 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
+    global RATINGS
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--ratings', type=Path, default=RATINGS, help='the ratings file (default: ratings.csv here)')
     args = parser.parse_args()
+    RATINGS = args.ratings.resolve()
+    if not os.access(RATINGS.parent, os.W_OK):  # found now rather than at the first participant's first rating
+        parser.error(f'cannot write in {RATINGS.parent}')
     server = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f'Rating site: http://{"localhost" if args.host in ("127.0.0.1", "0.0.0.0") else args.host}:{args.port}/'
-          f'  (ratings go to {RATINGS.name}; Ctrl+C to stop)', flush=True)
+          f'  (ratings go to {RATINGS}; Ctrl+C to stop)', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

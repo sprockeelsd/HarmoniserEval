@@ -74,6 +74,28 @@ that: `server.py`, `key.json` and `static/` are the whole site.
 
 Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT licence in `static/abcjs-LICENSE.md`).
 
+## Running it with Docker
+
+On a server, such as the university's virtual machine, `compose.yaml` runs the site in a container. Docker installs on
+any Linux machine with `curl -fsSL https://get.docker.com | sh`. Then, in this folder:
+
+```
+docker compose up -d --build
+```
+
+- The site is at `http://<the machine's address>/`: the machine's port 80 leads to the server's 8000 (the first number
+  in `compose.yaml` changes the port). An IPv6 address is written in brackets: `http://[2001:db8::1]/`.
+- It starts again by itself after a crash or a reboot.
+- The ratings are in the Docker volume `ratings` (`/data/ratings.csv` in the container), not in this folder, so they
+  survive rebuilds and updates. `docker compose down -v` would delete them: never add `-v`.
+- After a change: `git pull && docker compose up -d --build`.
+- A copy of the ratings, on the machine: `docker compose exec -T rating cat /data/ratings.csv > ratings-copy.csv`.
+  From another computer: `ssh <machine> "cd HarmoniserEval && docker compose exec -T rating cat /data/ratings.csv" >
+  ratings.csv`.
+- `docker compose ps` says whether it runs; `docker compose logs` shows the saves and errors (without addresses).
+
+The container serves plain HTTP; for HTTPS, see below.
+
 ## Putting it online
 
 The code runs as it is on any machine with Python 3. What hosting it publicly adds:
@@ -81,8 +103,9 @@ The code runs as it is on any machine with Python 3. What hosting it publicly ad
 1. **A machine that keeps the file.** The ratings live in `ratings.csv`, so the server needs a disk that survives
    restarts: a small virtual server, a university server, or a platform with a persistent volume. Platforms whose disk is
    reset at each deployment (Render, Railway or Fly.io without a volume) would lose the ratings. Back the file up.
-2. **HTTPS.** Run `python3 server.py` (it listens on 127.0.0.1:8000) behind a web server that handles HTTPS. With Caddy,
-   which gets the certificate itself, the whole configuration for a domain pointing to the machine is:
+2. **HTTPS.** Run the site behind a web server that handles HTTPS, on 127.0.0.1:8000: `python3 server.py`, or with
+   Docker `"127.0.0.1:8000:8000"` in place of `"80:8000"` in `compose.yaml`, leaving ports 80 and 443 to that web server.
+   With Caddy, which gets the certificate itself, the whole configuration for a domain pointing to the machine is:
 
    ```
    rating.example.org {
@@ -90,7 +113,7 @@ The code runs as it is on any machine with Python 3. What hosting it publicly ad
    }
    ```
 
-   Keep the server running with a systemd service (or `tmux`), so that it restarts with the machine.
+   Without Docker, keep the server running with a systemd service, so that it restarts with the machine.
 3. **No IP addresses in the web server's logs either**, if the data is to stay anonymous: Caddy logs no requests unless
    it is told to; nginx and Apache log addresses by default.
 4. **Optionally, a link that only the invited composers have.** Anyone with the address can rate as it is. A secret key

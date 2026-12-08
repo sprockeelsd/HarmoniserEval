@@ -1,0 +1,15 @@
+# docker compose up -d --build: the rating site on port 80 of this machine (http://<its address>/), started again
+# with the machine. The ratings are in the volume "ratings", which outlives the container: never remove it (no "-v"
+# with docker compose down). See README.md, "Running it with Docker".
+services:
+  rating:
+    build: .
+    init: true            # passes docker's stop signal on to the server
+    ports:
+      - "80:8000"         # this machine's port 80 to the server's 8000; change the first number for another port
+    volumes:
+      - ratings:/data
+    restart: unless-stopped
+
+volumes:
+  ratings:
