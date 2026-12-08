@@ -30,13 +30,11 @@ screen. Next moves on. Keys 1 to 5 rate, and the arrow keys move.
 `ratings.csv` (written by the server) has one row per participant and harmonisation. A new rating or comment replaces
 the participant's earlier one: `participant, piece, harmonisation, system, run, rating, comment, time`. The rating is
 empty where the participant only wrote a comment. `run` is `default`, `info`, `default, info` (both runs give the same
-chords and are shown once), the random run's file, or empty for the composer. The first ratings (one rater, 8 December
-2026) were given on the earlier three-point scale (very good, average, bad), before the comment column and the anonymous
-codes existed: their participant is the name that rater typed. Files with that earlier header (`rater`) are read as
-they are and written back with the new one.
+chords and are shown once), the random run's file, or empty for the composer. (Files with the header of the first
+version, `rater` in place of `participant`, are read as they are and written back with the new one.)
 
-The file holds the real ratings: test the server on a copy of this folder, never here. It is not in git
-(`.gitignore`): it is written where the server runs, and is backed up separately.
+The file is created by the server where it runs, and holds the real ratings there: test the server on a copy of this
+folder, never where ratings are collected. It is not in git (`.gitignore`), and is backed up separately.
 
 ## What is shown
 
