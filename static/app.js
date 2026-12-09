@@ -1,10 +1,14 @@
 'use strict';
 // One harmonisation per screen, one piece after another. The pieces, and each piece's harmonisations, come in an order
 // shuffled per participant (the same on every visit, so a participant can stop and come back). A rating is saved when it
-// is chosen, a comment when the participant leaves the comment box or the screen.
+// is chosen, a comment when the participant leaves the comment box or the screen. A participant who has rated everything
+// comes back to the end page, from which they can review and change their answers.
 //
 // Participants are anonymous: on the first visit the browser makes a random code, keeps it (localStorage) and sends it
 // with every rating. Nothing else about them is asked or stored.
+//
+// The texts are in texts.js, in English and in French. The switch at the top right changes the language at any moment
+// without changing anything else on the screen; the browser keeps the choice (localStorage).
 
 const $ = (id) => document.getElementById(id);
 const CHOICES = ['very good', 'good', 'average', 'below average', 'bad'];
@@ -13,6 +17,50 @@ let items = [];     // {piece, p, pieces, i, count, h}
 let given = {};     // harmonisation id -> {rating, comment}
 let index = 0;
 let data = null;
+let language = 'en';
+let continuing = null;   // {rated, total} where this browser had rated some harmonisations: Start then continues
+let statusKey = '';      // the message beside Next (a text of texts.js, or ''), and whether it is an error
+let statusError = false;
+let startErrorKey = '';  // the start page's error (a text of texts.js, or '')
+
+// The text of key in the current language, with values in it.
+function t(key, values) {
+  const text = TEXTS[language][key];
+  return typeof text === 'function' ? text(values) : text;
+}
+
+// A key such as "C major" in the current language ("do majeur").
+function keyName(key) {
+  const [tonic, mode] = key.split(' ');
+  const notes = TEXTS[language].notes;
+  return `${notes ? notes[tonic[0]] + tonic.slice(1) : tonic} ${t(mode)}`;
+}
+
+// The language chosen in this browser before, or else the browser's own: French if it is French, English otherwise.
+function storedLanguage() {
+  try {
+    const stored = localStorage.getItem('language');
+    if (stored in TEXTS) return stored;
+  } catch (e) { /* storage blocked */ }
+  return (navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+}
+
+// Shows every text in the language (en or fr). The screen stays as it is: the harmonisation, the rating chosen and a
+// comment being written do not change.
+function setLanguage(name) {
+  language = name;
+  try { localStorage.setItem('language', name); } catch (e) { /* storage blocked: the choice lasts for this visit */ }
+  document.documentElement.lang = name;
+  document.title = t('title');
+  for (const element of document.querySelectorAll('[data-text]')) element.textContent = t(element.dataset.text);
+  for (const b of document.querySelectorAll('#language button')) b.setAttribute('aria-pressed', String(b.dataset.lang === name));
+  $('comment').placeholder = t('comment');
+  showStartTexts();
+  if (!$('rate').hidden) showWhere();
+  if (items.length) showDoneTexts();
+  status(statusKey, statusError);
+  startError(startErrorKey);
+}
 
 function hash(text) {  // FNV-1a, 32 bits
   let h = 0x811c9dc5;
@@ -45,9 +93,25 @@ const entry = (it) => given[it.h.id] || { rating: '', comment: '' };
 const unrated = () => items.filter((it) => !entry(it).rating).length;
 const firstUnrated = () => items.findIndex((it) => !entry(it).rating);
 
-function status(text, error) {
-  $('status').textContent = text;
-  $('status').classList.toggle('error', !!error);
+// The number of harmonisations to rate.
+const total = () => data.pieces.reduce((n, p) => n + p.harmonisations.length, 0);
+
+// key: a text of texts.js, or '' for none.
+function status(key, error) {
+  statusKey = key;
+  statusError = !!error;
+  $('status').textContent = key ? t(key) : '';
+  $('status').classList.toggle('error', statusError);
+}
+
+function startError(key) {
+  startErrorKey = key;
+  $('start-error').textContent = key ? t(key) : '';
+}
+
+function showStartTexts() {
+  if (data) $('intro').textContent = t('intro', { pieces: data.pieces.length, items: total() });
+  $('start-button').textContent = continuing ? t('continue', continuing) : t('start');
 }
 
 async function getJSON(url) {
@@ -97,8 +161,12 @@ async function start(fresh) {
   if (index < 0) finish(); else show();
 }
 
-function showProgress() {
-  $('progress').textContent = `${items.length - unrated()} / ${items.length} rated`;
+// The rating screen's header: where the participant is, and how many harmonisations they rated.
+function showWhere() {
+  const it = items[index];
+  $('where').textContent = t('where', { melody: it.p + 1, melodies: it.pieces, key: keyName(it.piece.key),
+    harmonisation: it.i + 1, harmonisations: it.count });
+  $('progress').textContent = t('progress', { rated: items.length - unrated(), total: items.length });
 }
 
 function showChoice(rating) {
@@ -107,8 +175,7 @@ function showChoice(rating) {
 
 function show() {
   const it = items[index];
-  $('where').textContent = `Melody ${it.p + 1} of ${it.pieces} (${it.piece.key}) · harmonisation ${it.i + 1} of ${it.count}`;
-  showProgress();
+  showWhere();
   ABCJS.renderAbc('score', it.h.abc, { responsive: 'resize', staffwidth: 900, paddingtop: 8, paddingbottom: 8,
     paddingleft: 0, paddingright: 0 });
   showChoice(entry(it).rating);
@@ -128,7 +195,7 @@ async function saveComment() {
     await save(it, { comment });
     return true;
   } catch (e) {
-    status('Could not save the comment. Is the server running?', true);
+    status('commentNotSaved', true);
     return false;
   }
 }
@@ -140,12 +207,15 @@ async function go(to) {
   show();
 }
 
-function finish() {
+function showDoneTexts() {
   const left = unrated();
-  $('done-text').textContent = left
-    ? `${left} of ${items.length} harmonisations still need a rating.`
-    : `You have rated all ${items.length} harmonisations. You can close this page, or review your ratings.`;
-  $('review').textContent = left ? 'Rate the remaining ones' : 'Review';
+  $('done-text').textContent = left ? t('left', { left, total: items.length }) : t('allRated', { total: items.length });
+  $('review').textContent = left ? t('rateRemaining') : t('review');
+}
+
+// The end page: thanks, and a way back to the answers (or to the ones not rated yet).
+function finish() {
+  showDoneTexts();
   screen('done');
 }
 
@@ -154,22 +224,30 @@ async function rate(rating) {
   showChoice(rating);
   try {
     await save(it, { rating });
-    showProgress();
-    status('Saved');
+    showWhere();
+    status('saved');
   } catch (e) {
     showChoice(entry(it).rating);
-    status('Could not save this rating. Is the server running?', true);
+    status('ratingNotSaved', true);
   }
 }
 
+// Opens the participant's first harmonisation not rated yet, or the end page if they rated them all. Where it cannot,
+// the start page says so.
 function begin(fresh) {
-  $('start-error').textContent = '';
-  start(fresh).catch(() => { $('start-error').textContent = 'Could not reach the server.'; });
+  startError('');
+  start(fresh).catch(() => {
+    screen('start');
+    startError('noServer');
+  });
 }
+const newParticipant = () => {
+  if (confirm(t('newParticipantQuestion'))) begin(true);
+};
+for (const b of document.querySelectorAll('#language button')) b.addEventListener('click', () => setLanguage(b.dataset.lang));
 $('start-button').addEventListener('click', () => begin(false));
-$('new-participant').addEventListener('click', () => {
-  if (confirm('Start as a new participant? The ratings already given in this browser stay saved.')) begin(true);
-});
+$('new-participant').addEventListener('click', newParticipant);
+$('new-participant-done').addEventListener('click', newParticipant);
 for (const b of document.querySelectorAll('#choices button')) b.addEventListener('click', () => rate(b.dataset.rating));
 $('comment').addEventListener('blur', saveComment);
 $('prev').addEventListener('click', () => go(index - 1));
@@ -193,20 +271,28 @@ window.addEventListener('beforeunload', () => {  // a comment typed just before 
   }
 });
 
-// On load: the pieces, and whether this browser has already rated (then Start continues).
+// On load: the language, the pieces, and what this browser has rated already. A participant who rated everything goes
+// to the end page; one who rated some sees the start page, where Start continues.
 (async () => {
+  setLanguage(storedLanguage());
   data = await getJSON('pieces.json');
-  const total = data.pieces.reduce((n, p) => n + p.harmonisations.length, 0);
-  $('n-pieces').textContent = data.pieces.length;
-  $('n-items').textContent = total;
   participant = storedCode();
   if (participant) {
     const before = await getJSON('api/ratings?participant=' + participant);
+    const rated = Object.values(before).filter((g) => g.rating).length;
+    if (rated === total()) {
+      begin(false);
+      return;
+    }
     if (Object.keys(before).length) {
-      const rated = Object.values(before).filter((g) => g.rating).length;
-      $('start-button').textContent = `Continue (${rated} / ${total} rated)`;
+      continuing = { rated, total: total() };
       $('new-participant').hidden = false;
     }
   }
+  showStartTexts();
   $('start-button').disabled = false;
-})().catch(() => { $('start-error').textContent = 'Could not load the pieces. Is the server running?'; });
+  screen('start');
+})().catch(() => {
+  screen('start');
+  startError('noPieces');
+});

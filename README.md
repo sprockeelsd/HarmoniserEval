@@ -19,11 +19,20 @@ keeps it in its localStorage and sends it with every rating. The server stores n
 log IP addresses. The code is per browser:
 - a participant can stop and continue later in the same browser;
 - one on two browsers, or after clearing the browser's data, counts as two participants;
-- when several composers rate on one computer, each new one clicks "start as a new participant" on the first page.
+- when several composers rate on one computer, each new one clicks "start as a new participant" on the first page, or
+  on the end page.
 
 The pieces come one after another, and both the pieces and each piece's harmonisations in an order shuffled for the
 participant (the same on every visit). A rating is saved as soon as it is chosen, and a comment when the participant leaves the box or the
-screen. Next moves on. Keys 1 to 5 rate, and the arrow keys move.
+screen. Next moves on. Keys 1 to 5 rate, and the arrow keys move. After the last harmonisation comes the end page,
+which thanks the participant and leads back to their answers to review and change them. A participant who has rated
+everything comes back to that page, not to the first one.
+
+The site is in English and in French. The switch at the top right of every screen changes the language at any moment
+without changing anything else (the harmonisation shown, the rating chosen, a comment being written). The first visit
+takes the browser's language, French if it is French and English otherwise, and the browser keeps the choice. All the
+texts are in `static/texts.js`. The ratings are saved under the same names in both languages, so the answers count
+together. The administrator page is in English only.
 
 ## The ratings
 

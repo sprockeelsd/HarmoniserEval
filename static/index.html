@@ -8,44 +8,52 @@
 <script src="abcjs-basic-min.js"></script>
 </head>
 <body>
+<!-- The texts are in texts.js, in English and in French: data-text names an element's text there. -->
+<div class="topbar">
+  <div id="language" role="group" aria-label="Language / Langue">
+    <button data-lang="fr" lang="fr" aria-pressed="false">FR</button><span aria-hidden="true">|</span><button data-lang="en"
+      lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
 <main>
-  <section id="start">
-    <h1>Harmonisation rating</h1>
-    <p>Thank you for taking the time to participate.</p>
-    <p>You will see <span id="n-pieces">a few</span> melodies, each harmonised in several ways
-      (<span id="n-items">some</span> harmonisations in all), one at a time and in random order.
-      Please rate each harmonisation; you can also explain your rating in a comment.</p>
-    <p class="legend">All answers are anonymous.</p>
-    <button id="start-button" class="primary" disabled>Start</button>
-    <button id="new-participant" class="link" hidden>Someone else rated in this browser: start as a new participant</button>
+  <section id="start" hidden>
+    <h1 data-text="title"></h1>
+    <p data-text="thanks"></p>
+    <p id="intro"></p>
+    <p class="legend" data-text="anonymous"></p>
+    <button id="start-button" class="primary" disabled></button>
+    <button id="new-participant" class="link" data-text="newParticipant" hidden></button>
     <p id="start-error" class="error"></p>
-    <p id="admin-link"><a class="button" href="admin/">Administrator page</a></p>
+    <p class="admin-link"><a class="button" href="admin/" data-text="admin"></a></p>
   </section>
 
   <section id="rate" hidden>
     <header><span id="where"></span><span id="progress"></span></header>
     <div id="score"></div>
     <div id="choices">
-      <button data-rating="very good"><b>Very good</b><span>few mistakes at most</span></button>
-      <button data-rating="good"><b>Good</b></button>
-      <button data-rating="average"><b>Average</b><span>not great but not terrible</span></button>
-      <button data-rating="below average"><b>Below average</b></button>
-      <button data-rating="bad"><b>Bad</b><span>it does not make sense</span></button>
+      <button data-rating="very good"><b data-text="veryGood"></b><span data-text="veryGoodHint"></span></button>
+      <button data-rating="good"><b data-text="good"></b></button>
+      <button data-rating="average"><b data-text="average"></b><span data-text="averageHint"></span></button>
+      <button data-rating="below average"><b data-text="belowAverage"></b></button>
+      <button data-rating="bad"><b data-text="bad"></b><span data-text="badHint"></span></button>
     </div>
-    <textarea id="comment" rows="2" maxlength="5000" placeholder="Comment (optional): why this rating?"></textarea>
+    <textarea id="comment" rows="2" maxlength="5000"></textarea>
     <nav>
-      <button id="prev">← Previous</button>
+      <button id="prev" data-text="previous"></button>
       <span id="status"></span>
-      <button id="next" class="primary">Next →</button>
+      <button id="next" class="primary" data-text="next"></button>
     </nav>
   </section>
 
   <section id="done" hidden>
-    <h1>Thank you</h1>
+    <h1 data-text="thankYou"></h1>
     <p id="done-text"></p>
-    <button id="review">Review</button>
+    <button id="review" class="primary"></button>
+    <button id="new-participant-done" class="link" data-text="newParticipant"></button>
+    <p class="admin-link"><a class="button" href="admin/" data-text="admin"></a></p>
   </section>
 </main>
+<script src="texts.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
