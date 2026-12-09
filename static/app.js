@@ -1,18 +1,13 @@
 'use strict';
-// One harmonisation per screen. The pieces come in a fixed order; each piece's harmonisations in an order shuffled per
-// participant (the same on every visit, so a participant can stop and come back). A rating is saved when it is chosen,
-// a comment when the participant leaves the comment box or the screen.
+// One harmonisation per screen, one piece after another. The pieces, and each piece's harmonisations, come in an order
+// shuffled per participant (the same on every visit, so a participant can stop and come back). A rating is saved when it
+// is chosen, a comment when the participant leaves the comment box or the screen.
 //
 // Participants are anonymous: on the first visit the browser makes a random code, keeps it (localStorage) and sends it
 // with every rating. Nothing else about them is asked or stored.
 
 const $ = (id) => document.getElementById(id);
 const CHOICES = ['very good', 'good', 'average', 'below average', 'bad'];
-const LEGENDS = {
-  major: 'Major: II, III, VI minor; VII diminished · 7 = the key\'s seventh chord · I64 cadential six-four · N.C. no chord',
-  minor: 'Minor: I, IV minor; II diminished; III, V, VI, VII major; VII° leading-tone chord · 7 = the key\'s seventh chord'
-    + ' · I64 cadential six-four · N.C. no chord',
-};
 let participant = '';
 let items = [];     // {piece, p, pieces, i, count, h}
 let given = {};     // harmonisation id -> {rating, comment}
@@ -93,9 +88,10 @@ async function start(fresh) {
   if (!data) data = await getJSON('pieces.json');
   given = await getJSON('api/ratings?participant=' + participant);
   items = [];
-  data.pieces.forEach((piece, p) => {
+  const pieces = shuffled(data.pieces, hash(participant + '|pieces'));
+  pieces.forEach((piece, p) => {
     const order = shuffled(piece.harmonisations, hash(participant + '|' + piece.id));
-    order.forEach((h, i) => items.push({ piece, p, pieces: data.pieces.length, i, count: order.length, h }));
+    order.forEach((h, i) => items.push({ piece, p, pieces: pieces.length, i, count: order.length, h }));
   });
   index = firstUnrated();
   if (index < 0) finish(); else show();
@@ -112,7 +108,6 @@ function showChoice(rating) {
 function show() {
   const it = items[index];
   $('where').textContent = `Melody ${it.p + 1} of ${it.pieces} (${it.piece.key}) · harmonisation ${it.i + 1} of ${it.count}`;
-  $('mode-legend').textContent = LEGENDS[it.piece.key.endsWith('minor') ? 'minor' : 'major'];
   showProgress();
   ABCJS.renderAbc('score', it.h.abc, { responsive: 'resize', staffwidth: 900, paddingtop: 8, paddingbottom: 8,
     paddingleft: 0, paddingright: 0 });

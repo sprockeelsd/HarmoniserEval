@@ -4,7 +4,6 @@ h1 { font-size: 1.35rem; font-weight: 600; margin: 0 0 12px; }
 [hidden] { display: none !important; }
 
 .legend { color: #666; font-size: .92rem; }
-.legend.small { font-size: .82rem; margin: 0 0 14px; }
 .error { color: #b00020; }
 
 #start-button, #review { font: inherit; padding: 6px 16px; border: 1px solid #222; border-radius: 4px;
@@ -18,7 +17,7 @@ a.button { display: inline-block; font-size: .9rem; padding: 4px 12px; border: 1
 a.button:hover { border-color: #222; color: #222; }
 
 header { display: flex; justify-content: space-between; gap: 12px; color: #555; font-size: .95rem; }
-#score { margin: 6px 0 4px; }
+#score { margin: 6px 0 18px; }
 
 #choices { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 #choices button { font: inherit; text-align: left; padding: 10px 12px; border: 1px solid #bbb; border-radius: 6px;
@@ -41,6 +40,7 @@ textarea { display: block; box-sizing: border-box; width: 100%; margin-top: 12px
 @media (max-width: 720px) { #choices { grid-template-columns: 1fr; } }
 
 /* The administrator page (admin/) */
+#back { margin: 0 0 20px; }
 .admin header { align-items: baseline; }
 .admin header a, .admin header button.link { font-size: .9rem; color: #555; margin-left: 14px; }
 .admin h2 { font-size: 1.05rem; font-weight: 600; margin: 30px 0 6px; }

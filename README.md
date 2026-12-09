@@ -21,8 +21,8 @@ log IP addresses. The code is per browser:
 - one on two browsers, or after clearing the browser's data, counts as two participants;
 - when several composers rate on one computer, each new one clicks "start as a new participant" on the first page.
 
-The pieces come in a fixed order, and each piece's harmonisations in an order shuffled for the participant (the same on
-every visit). A rating is saved as soon as it is chosen, and a comment when the participant leaves the box or the
+The pieces come one after another, and both the pieces and each piece's harmonisations in an order shuffled for the
+participant (the same on every visit). A rating is saved as soon as it is chosen, and a comment when the participant leaves the box or the
 screen. Next moves on. Keys 1 to 5 rate, and the arrow keys move.
 
 ## The ratings
