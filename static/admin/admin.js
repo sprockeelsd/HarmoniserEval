@@ -1,8 +1,8 @@
 'use strict';
 // The administrator page: the login, then the mean rating of every system on each melody and over all of them, and each
-// participant's ratings, which the red cross deletes (POST api/admin/delete, after a confirmation). Everything is computed
-// here from GET api/admin/data (server.py), which answers only with the session cookie that the login sets; the page
-// itself holds no data.
+// participant's ratings, which the red cross deletes after a confirmation (POST api/admin/delete) and Restore puts back
+// (POST api/admin/restore). Everything is computed here from GET api/admin/data (server.py), which answers only with the
+// session cookie that the login sets; the page itself holds no data.
 
 const SCORE = { 'very good': 5, good: 4, average: 3, 'below average': 2, bad: 1 };
 const SCALE = [[1, 'bad'], [2, 'below average'], [3, 'average'], [4, 'good'], [5, 'very good']];
@@ -10,7 +10,7 @@ const SCALE = [[1, 'bad'], [2, 'below average'], [3, 'average'], [4, 'good'], [5
 const SYSTEMS = [['Composer', 'Composer'], ['Random', 'Random'], ['ContextVectors', 'Context vectors'],
   ['AutoHarmonizer', 'AutoHarmonizer'], ['AccoMontage2', 'AccoMontage2'], ['Harmoniser', 'Harmoniser']];
 const RUNS = ['', 'default', 'default, info', 'info'];
-const INK = { mark: '#257de0', text: '#191919', secondary: '#666666', grid: '#e7e7e7', surface: '#ffffff' };
+const INK = { mark: '#257de0', spread: '#9a9a9a', text: '#191919', secondary: '#666666', grid: '#e7e7e7', surface: '#ffffff' };
 
 const systemIndex = (system) => {
   const i = SYSTEMS.findIndex(([id]) => id === system);
@@ -25,25 +25,43 @@ function harmonisationName(h) {
   return systemName(h.system) + (h.run === 'default' || h.run === 'info' ? `, ${h.run}` : '');
 }
 
-function summary(scores) {
-  const n = scores.length;
-  const mean = n ? scores.reduce((a, b) => a + b, 0) / n : null;
-  const sd = n > 1 ? Math.sqrt(scores.reduce((a, s) => a + (s - mean) ** 2, 0) / (n - 1)) : null;
-  const counts = SCALE.map(([value]) => scores.filter((s) => s === value).length);
-  return { n, mean, sd, counts };
+const average = (values) => values.reduce((a, b) => a + b, 0) / values.length;
+
+// The number of values, their mean and their standard deviation (null where there are too few values).
+function summary(values) {
+  const n = values.length;
+  const mean = n ? average(values) : null;
+  const sd = n > 1 ? Math.sqrt(values.reduce((a, v) => a + (v - mean) ** 2, 0) / (n - 1)) : null;
+  return { n, mean, sd };
 }
 
-// {overall: [row], pieces: [{piece, rows: [row]}]}, a row being {label, n, mean, sd, counts}.
+// A row of a chart, from the scored ratings of the harmonisations ids: one point per composer (their rating, or their
+// average where they rated several, one per melody), so that each composer counts once; the mean and standard deviation
+// of the points; and the number of ratings of each value.
+function row(label, ids, scored) {
+  const byComposer = new Map();
+  const counts = SCALE.map(() => 0);
+  for (const r of scored) {
+    if (!ids.has(r.harmonisation)) continue;
+    if (!byComposer.has(r.participant)) byComposer.set(r.participant, []);
+    byComposer.get(r.participant).push(SCORE[r.rating]);
+    counts[SCORE[r.rating] - 1] += 1;
+  }
+  const points = [...byComposer.values()].map(average);
+  return { label, points, counts, ratings: counts.reduce((a, b) => a + b, 0), ...summary(points) };
+}
+
+// {overall: [row], pieces: [{piece, rows: [row]}]}: on each melody, a row per harmonisation; over all melodies, a row
+// per system, or per run where the system's two runs differ on some melody.
 function statistics(data) {
   const scored = data.ratings.filter((r) => r.rating in SCORE && r.harmonisation in data.harmonisations);
-  const scoresOf = (ids) => scored.filter((r) => ids.has(r.harmonisation)).map((r) => SCORE[r.rating]);
   const entries = Object.entries(data.harmonisations).map(([id, h]) => ({ id, ...h }));
   const pieces = data.pieces.map((piece) => ({
     piece,
     rows: entries.filter((h) => h.piece === piece.id).sort(byOrder)
-      .map((h) => ({ label: harmonisationName(h), ...summary(scoresOf(new Set([h.id]))) })),
+      .map((h) => row(harmonisationName(h), new Set([h.id]), scored)),
   }));
-  // Over all melodies: each system, or each of its two runs where they differ on some melody.
+  // A harmonisation that both runs gave counts for both.
   const overall = [];
   const systems = [...new Set(entries.map((h) => h.system))].sort((a, b) => systemIndex(a) - systemIndex(b));
   for (const system of systems) {
@@ -53,7 +71,7 @@ function statistics(data) {
       : [['', null]];
     for (const [run, given] of runs) {
       const ids = new Set(own.filter((h) => !given || given.includes(h.run)).map((h) => h.id));
-      overall.push({ label: systemName(system) + (run ? `, ${run}` : ''), ...summary(scoresOf(ids)) });
+      overall.push(row(systemName(system) + (run ? `, ${run}` : ''), ids, scored));
     }
   }
   return { overall, pieces };
@@ -66,21 +84,36 @@ function rowDetail(row) {
   if (!row.n) return `${row.label}: no ratings yet`;
   const counts = SCALE.slice().reverse().map(([value, name]) => `${name} ${row.counts[value - 1]}`).join(', ');
   return `${row.label}: mean ${two(row.mean)}` + (row.sd === null ? '' : `, standard deviation ${two(row.sd)}`)
-    + `, ${row.n} rating${row.n > 1 ? 's' : ''} (${counts})`;
+    + `, ${row.n} composer${row.n > 1 ? 's' : ''}` + (row.ratings > row.n ? `, ${row.ratings} ratings` : '') + ` (${counts})`;
 }
 
-// One row per system: its name, the mean (dot) with one standard deviation either side (line) on the scale from 1 to 5,
-// and the same as figures with the number of ratings. An SVG string; every text in it is escaped.
+// The x of each point: points of the same value side by side, centred on it, so that none hides another.
+function beside(points, x) {
+  const groups = new Map();
+  for (const p of points) {
+    const value = p.toFixed(3);
+    groups.set(value, (groups.get(value) || 0) + 1);
+  }
+  const out = [];
+  for (const [value, k] of groups) {
+    for (let j = 0; j < k; j++) out.push(x(Number(value)) + (j - (k - 1) / 2) * 9);
+  }
+  return out;
+}
+
+// One row per system: its name; on the scale from 1 to 5, each composer's point (dot), one standard deviation either side
+// of the mean (line) and the mean (bar); and the mean and standard deviation as figures with the number of composers.
+// An SVG string; every text in it is escaped.
 function chart(rows, title) {
   const W = 900, NAME = 200, FIGURES = 170, ROW = 30, HEAD = 22, AXIS = 40;
   const x0 = NAME, x1 = W - FIGURES - 20;
-  const x = (v) => (x0 + ((v - 0.5) / 5) * (x1 - x0)).toFixed(1);
+  const x = (v) => x0 + ((v - 0.5) / 5) * (x1 - x0);
   const bottom = HEAD + rows.length * ROW;
-  const meanX = W - 70, countX = W;  // right edges of the two figure columns
+  const meanX = W - 90, countX = W;  // right edges of the two figure columns
   const out = [`<svg viewBox="0 0 ${W} ${bottom + AXIS}" role="img" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">`,
     `<title>${escape(title)}</title>`,
     `<text x="${meanX}" y="14" text-anchor="end" fill="${INK.secondary}">mean ± SD</text>`,
-    `<text x="${countX}" y="14" text-anchor="end" fill="${INK.secondary}">ratings</text>`];
+    `<text x="${countX}" y="14" text-anchor="end" fill="${INK.secondary}">composers</text>`];
   for (const [value, name] of SCALE) {
     out.push(`<line x1="${x(value)}" x2="${x(value)}" y1="${HEAD}" y2="${bottom}" stroke="${INK.grid}" stroke-width="1"/>`,
       `<text x="${x(value)}" y="${bottom + 16}" text-anchor="middle" fill="${INK.secondary}" style="font-variant-numeric: tabular-nums">${value}</text>`,
@@ -93,12 +126,16 @@ function chart(rows, title) {
       `<text x="${NAME - 16}" y="${y}" dy="0.35em" text-anchor="end" fill="${INK.text}">${escape(row.label)}</text>`);
     if (row.n) {
       if (row.sd !== null && row.sd > 0) {
-        const a = x(Math.max(0.5, row.mean - row.sd)), b = x(Math.min(5.5, row.mean + row.sd));
-        out.push(`<g stroke="${INK.mark}" stroke-width="2" stroke-linecap="round">`,
+        const a = x(Math.max(0.5, row.mean - row.sd)).toFixed(1), b = x(Math.min(5.5, row.mean + row.sd)).toFixed(1);
+        out.push(`<g stroke="${INK.spread}" stroke-width="2" stroke-linecap="round">`,
           `<line x1="${a}" x2="${b}" y1="${y}" y2="${y}"/>`,
-          `<line x1="${a}" x2="${a}" y1="${y - 4}" y2="${y + 4}"/><line x1="${b}" x2="${b}" y1="${y - 4}" y2="${y + 4}"/></g>`);
+          `<line x1="${a}" x2="${a}" y1="${y - 5}" y2="${y + 5}"/><line x1="${b}" x2="${b}" y1="${y - 5}" y2="${y + 5}"/></g>`);
       }
-      out.push(`<circle cx="${x(row.mean)}" cy="${y}" r="5" fill="${INK.mark}" stroke="${INK.surface}" stroke-width="2"/>`,
+      for (const px of beside(row.points, x)) {
+        out.push(`<circle cx="${px.toFixed(1)}" cy="${y}" r="4" fill="${INK.mark}" stroke="${INK.surface}" stroke-width="2"/>`);
+      }
+      out.push(`<rect x="${(x(row.mean) - 1.5).toFixed(1)}" y="${y - 9}" width="3" height="18" fill="${INK.text}"`
+          + ` stroke="${INK.surface}" stroke-width="1"/>`,
         `<text x="${meanX}" y="${y}" dy="0.35em" text-anchor="end" fill="${INK.text}" style="font-variant-numeric: tabular-nums">`
           + `${two(row.mean)}${row.sd === null ? '' : ' ± ' + two(row.sd)}</text>`,
         `<text x="${countX}" y="${y}" dy="0.35em" text-anchor="end" fill="${INK.secondary}" style="font-variant-numeric: tabular-nums">${row.n}</text>`);
@@ -111,10 +148,13 @@ function chart(rows, title) {
   return out.join('');
 }
 
-// [{code, rows, rated, comments, last}], the most recently active first.
-function participants(data) {
+// The latest of the rows' times in field ('time', or 'deleted' in the deleted rows).
+const latest = (rows, field) => rows.reduce((last, r) => (r[field] > last ? r[field] : last), '');
+
+// [{code, rows, rated, comments, last}] from rows of ratings (data.ratings or data.deleted), the most recently active first.
+function participants(ratings) {
   const people = new Map();
-  for (const r of data.ratings) {
+  for (const r of ratings) {
     if (!people.has(r.participant)) people.set(r.participant, []);
     people.get(r.participant).push(r);
   }
@@ -123,7 +163,7 @@ function participants(data) {
     rows,
     rated: rows.filter((r) => r.rating).length,
     comments: rows.filter((r) => (r.comment || '').trim()).length,
-    last: rows.reduce((latest, r) => (r.time > latest ? r.time : latest), ''),
+    last: latest(rows, 'time'),
   })).sort((a, b) => (a.last < b.last ? 1 : a.last > b.last ? -1 : 0));
 }
 
@@ -144,6 +184,26 @@ if (typeof document !== 'undefined') {
     td.textContent = text;
     if (className) td.className = className;
     return td;
+  };
+
+  // A button in a cell of its own at the end of the row.
+  const action = (tr, text, className, onClick) => {
+    const button = document.createElement('button');
+    button.className = className;
+    button.textContent = text;
+    button.addEventListener('click', onClick);
+    tr.insertCell().append(button);
+    return button;
+  };
+
+  // A row of a participants table: the code, the number of harmonisations rated and commented, and a time.
+  const personRow = (body, person, time, total) => {
+    const tr = body.insertRow();
+    cell(tr, person.code, 'code');
+    cell(tr, `${person.rated} / ${total}`, 'number');
+    cell(tr, String(person.comments), 'number');
+    cell(tr, when(time), 'time');
+    return tr;
   };
 
   const showPerson = (person) => {
@@ -167,7 +227,7 @@ if (typeof document !== 'undefined') {
 
   const render = () => {
     const stats = statistics(data);
-    const people = participants(data);
+    const people = participants(data.ratings);
     const total = Object.keys(data.harmonisations).length;
     const rated = data.ratings.filter((r) => r.rating).length;
     const complete = people.filter((p) => p.rated >= total).length;
@@ -190,23 +250,19 @@ if (typeof document !== 'undefined') {
     $('no-participants').hidden = people.length > 0;
     $('participants').hidden = people.length === 0;
     for (const person of people) {
-      const tr = body.insertRow();
-      cell(tr, person.code, 'code');
-      cell(tr, `${person.rated} / ${total}`, 'number');
-      cell(tr, String(person.comments), 'number');
-      cell(tr, when(person.last), 'time');
-      const button = document.createElement('button');
-      button.className = 'link';
-      button.textContent = 'Ratings';
-      button.addEventListener('click', () => showPerson(person));
-      tr.insertCell().append(button);
-      const cross = document.createElement('button');
-      cross.className = 'delete';
-      cross.textContent = '✕';
+      const tr = personRow(body, person, person.last, total);
+      action(tr, 'Ratings', 'link', () => showPerson(person));
+      const cross = action(tr, '✕', 'delete', () => deletePerson(person));
       cross.title = 'Delete this participant\'s ratings and comments';
       cross.setAttribute('aria-label', `Delete the ratings and comments of participant ${person.code}`);
-      cross.addEventListener('click', () => deletePerson(person));
-      tr.insertCell().append(cross);
+    }
+    const deleted = participants(data.deleted);
+    const deletedBody = $('deleted').tBodies[0];
+    deletedBody.replaceChildren();
+    $('deleted-participants').hidden = deleted.length === 0;
+    for (const person of deleted) {
+      const tr = personRow(deletedBody, person, latest(person.rows, 'deleted'), total);
+      action(tr, 'Restore', 'link', () => move('restore', person));
     }
     $('person').hidden = true;
   };
@@ -225,23 +281,26 @@ if (typeof document !== 'undefined') {
     screen('dashboard');
   };
 
-  // After the administrator confirms: deletes the participant's rows on the server, then shows the data without them (or
-  // the login, if the session has ended).
-  const deletePerson = async (person) => {
-    const question = `Delete all the data of participant ${person.code}?\n\n`
-      + `${person.rated} rating${person.rated === 1 ? '' : 's'} and ${person.comments} comment${person.comments === 1 ? '' : 's'}`
-      + ' will be deleted for good.';
-    if (!window.confirm(question)) return;
+  // Deletes or restores (kind: 'delete' or 'restore') the participant on the server, then shows the data again (or the
+  // login, if the session has ended).
+  const move = async (kind, person) => {
     try {
-      const response = await fetch('../api/admin/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      const response = await fetch(`../api/admin/${kind}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ participant: person.code }) });
       if (!response.ok && response.status !== 401) {
-        window.alert(`The participant could not be deleted (error ${response.status}).`);
+        window.alert(`The participant could not be ${kind === 'delete' ? 'deleted' : 'restored'} (error ${response.status}).`);
       }
       await load();
     } catch (e) {
       window.alert('Could not reach the server.');
     }
+  };
+
+  const deletePerson = (person) => {
+    const question = `Delete participant ${person.code}?\n\n`
+      + `Their ${person.rated} rating${person.rated === 1 ? '' : 's'} and ${person.comments} comment${person.comments === 1 ? '' : 's'}`
+      + ' will no longer count. They stay under "Deleted participants", from where you can restore them.';
+    if (window.confirm(question)) move('delete', person);
   };
 
   $('login-form').addEventListener('submit', async (event) => {

@@ -32,10 +32,12 @@
       </span>
     </header>
     <p id="totals"></p>
-    <p class="legend">For each system: the mean rating (dot) and one standard deviation either side (line), from 1 (bad)
-      to 5 (very good); then the same as figures, and the number of ratings. Point at a row for the count of each
-      rating. Over all melodies, a system's default and info runs are shown apart where they differ on some melody; a
-      harmonisation that both runs gave counts for both.</p>
+    <p class="legend">On a scale from 1 (bad) to 5 (very good): each composer's rating (blue dot), the mean of the
+      composers (black bar) and one standard deviation either side of it (grey line); then the mean and standard
+      deviation as figures, and the number of composers. Over all melodies, a dot is a composer's average over the
+      melodies they rated, so that each composer counts once; a system's default and info runs are shown apart where they
+      differ on some melody, and a harmonisation that both runs gave counts for both. Point at a row for the number of
+      ratings of each value.</p>
 
     <h2>All melodies</h2>
     <div id="chart-all" class="chart"></div>
@@ -47,6 +49,15 @@
       <thead><tr><th>Participant</th><th class="number">Rated</th><th class="number">Comments</th><th>Last activity</th><th></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
+
+    <section id="deleted-participants" hidden>
+      <h2>Deleted participants</h2>
+      <p class="legend">Not counted in the results. Restore puts their ratings and comments back.</p>
+      <table id="deleted">
+        <thead><tr><th>Participant</th><th class="number">Rated</th><th class="number">Comments</th><th>Deleted</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
 
     <section id="person" hidden>
       <h2 id="person-title"></h2>

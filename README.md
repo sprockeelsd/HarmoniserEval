@@ -33,8 +33,11 @@ empty where the participant only wrote a comment. `run` is `default`, `info`, `d
 chords and are shown once), the random run's file, or empty for the composer. (Files with the header of the first
 version, `rater` in place of `participant`, are read as they are and written back with the new one.)
 
-The file is created by the server where it runs, and holds the real ratings there: test the server on a copy of this
-folder, never where ratings are collected. It is not in git (`.gitignore`), and is backed up separately.
+`deleted.csv`, next to it, holds the rows of the participants deleted on the administrator page, with one more column:
+`deleted`, the time of the deletion.
+
+The files are created by the server where it runs, and hold the real ratings there: test the server on a copy of this
+folder, never where ratings are collected. They are not in git (`.gitignore`), and are backed up separately.
 
 ## What is shown
 
@@ -77,14 +80,17 @@ Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT lice
 ## The administrator page
 
 `/admin/` (the button at the bottom of the start page) shows the results so far, after a login:
-- for each melody, and over all of them, every system's mean rating with its standard deviation, as a chart and as
-  figures, with the number of ratings. The scores are very good 5, good 4, average 3, below average 2, bad 1. Over all
-  melodies, a system's default and info runs are shown apart when they differ on some melody, and a harmonisation that
-  both runs gave counts for both, as in the comparison's tables;
+- for each melody, and over all of them, how the composers rated every system: each composer's score as a dot, and
+  the mean and standard deviation of the composers, as a chart and as figures, with the number of composers. The scores
+  are very good 5, good 4, average 3, below average 2, bad 1. Over all melodies, a composer's score is their average
+  over the melodies they rated, so that each composer counts once. A system's default and info runs are shown apart
+  when they differ on some melody, and a harmonisation that both runs gave counts for both, as in the comparison's
+  tables;
 - every participant (their anonymous code), with how many harmonisations they rated, and all their ratings and
-  comments. The red cross next to a participant deletes all their ratings and comments, after a confirmation. This
-  cannot be undone: download `ratings.csv` first to keep a copy. A participant who goes on rating in the same browser
-  reappears with their new ratings only;
+  comments. The red cross next to a participant deletes all their ratings and comments, after a confirmation: they
+  move to `deleted.csv`, no longer count in the results, and are listed under "Deleted participants", where Restore
+  puts them back. A participant who goes on rating in the same browser after being deleted reappears with their new
+  ratings; restoring them then keeps the latest rating of each harmonisation;
 - a link to download `ratings.csv`.
 
 The login is set on the server, never in git, by two environment variables, `ADMIN_USER` and `ADMIN_PASSWORD`. Without
@@ -113,8 +119,8 @@ docker compose up -d --build
 - The site is at `http://<the machine's address>/`: the machine's port 80 leads to the server's 8000 (the first number
   in `compose.yaml` changes the port). An IPv6 address is written in brackets: `http://[2001:db8::1]/`.
 - It starts again by itself after a crash or a reboot.
-- The ratings are in the Docker volume `ratings` (`/data/ratings.csv` in the container), not in this folder, so they
-  survive rebuilds and updates. `docker compose down -v` would delete them: never add `-v`.
+- The ratings are in the Docker volume `ratings` (`/data/ratings.csv` in the container, and `/data/deleted.csv`), not
+  in this folder, so they survive rebuilds and updates. `docker compose down -v` would delete them: never add `-v`.
 - After a change, or a new login in `.env`: `git pull && docker compose up -d --build`.
 - A copy of the ratings: the administrator page's download link, or on the machine
   `docker compose exec -T rating cat /data/ratings.csv > ratings-copy.csv`.

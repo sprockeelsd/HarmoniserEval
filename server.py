@@ -11,8 +11,10 @@ ADMIN_PASSWORD environment variables; without them it is disabled.
 - POST /api/admin/login             {"user", "password"}: starts a session, kept in a cookie. After 10 failed logins in
                                     10 minutes, no login is accepted until the oldest of them is 10 minutes old.
 - POST /api/admin/logout
-- POST /api/admin/delete            {"participant"}: deletes every rating and comment of that participant, for good
-- GET  /api/admin/data              the pieces, the system and run of every harmonisation, and every rating
+- POST /api/admin/delete            {"participant"}: moves every rating and comment of that participant to deleted.csv
+- POST /api/admin/restore           {"participant"}: moves them back
+- GET  /api/admin/data              the pieces, the system and run of every harmonisation, every rating, and the deleted
+                                    rows
 - GET  /api/admin/ratings.csv       the ratings file, to download
 
 Participants are anonymous: the id is a random code the browser makes on the first visit (static/app.js). Nothing else
@@ -21,10 +23,12 @@ identifies them; in particular no IP address is stored or logged.
 ratings.csv holds one row per participant and harmonisation, with the system and run from key.json (the browser never
 sees them): participant, piece, harmonisation, system, run, rating, comment, time. The rating is one of CHOICES, or
 empty where the participant only wrote a comment. Files from before the ids (a "rater" column) are read as they are and
-written back with the new header.
+written back with the new header. deleted.csv, next to it, holds the rows of the deleted participants, with one more
+column: the time of the deletion.
 
 Python 3 standard library only. Usage: python3 server.py [--port 8000] [--host 127.0.0.1] [--ratings ratings.csv]
-(--host 0.0.0.0 lets other machines open it; --ratings puts the ratings file elsewhere, as the Docker image does.)
+(--host 0.0.0.0 lets other machines open it; --ratings puts the ratings file, and deleted.csv with it, elsewhere, as the
+Docker image does.)
 """
 import argparse
 import csv
@@ -47,7 +51,9 @@ from urllib.parse import parse_qs, urlparse
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / 'static'
 RATINGS = HERE / 'ratings.csv'
+DELETED = HERE / 'deleted.csv'  # next to RATINGS (main)
 COLUMNS = ['participant', 'piece', 'harmonisation', 'system', 'run', 'rating', 'comment', 'time']
+DELETED_COLUMNS = COLUMNS + ['deleted']
 CHOICES = ('very good', 'good', 'average', 'below average', 'bad')
 MAX_COMMENT = 5000
 PARTICIPANT = re.compile(r'[0-9a-f]{16,64}')
@@ -62,16 +68,18 @@ with open(HERE / 'key.json') as f:
     KEY = json.load(f)
 with open(STATIC / 'pieces.json') as f:
     PIECES = [{'id': piece['id'], 'key': piece['key']} for piece in json.load(f)['pieces']]
-LOCK = threading.Lock()  # the ratings file
+LOCK = threading.Lock()  # the ratings and deleted files
 ADMIN_LOCK = threading.Lock()  # SESSIONS and FAILURES
 SESSIONS = {}  # session token -> time.monotonic() at which it ends; in memory only: a restart logs the administrator out
 FAILURES = deque()  # time.monotonic() of each recent failed login
 
 
-def read_ratings():
-    if not RATINGS.exists():
+def read_rows(path):
+    """The rows of the ratings or the deleted file (none before the file is first written). The "rater" column of the
+    first version's files is read as "participant"."""
+    if not path.exists():
         return []
-    with open(RATINGS, newline='') as f:
+    with open(path, newline='') as f:
         rows = list(csv.DictReader(f))
     for row in rows:
         if 'participant' not in row:
@@ -79,40 +87,66 @@ def read_ratings():
     return rows
 
 
+def write_rows(path, columns, rows):
+    """Replaces the file with rows, through a temporary file so that a crash never leaves half a file. Called with LOCK
+    held."""
+    temporary = path.with_suffix('.tmp')
+    with open(temporary, 'w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=columns, restval='')
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(temporary, path)
+
+
+def timestamp():
+    return datetime.now(timezone.utc).isoformat(timespec='seconds')
+
+
 def record(participant, harmonisation, changes):
     """Writes the rating and/or comment in changes into the participant's row for the harmonisation (made if there is none);
     the file is replaced whole."""
     entry = KEY[harmonisation]
     with LOCK:
-        rows = read_ratings()
+        rows = read_rows(RATINGS)
         row = next((r for r in rows if (r['participant'], r['harmonisation']) == (participant, harmonisation)), None)
         if row is None:
             row = {'participant': participant, 'piece': entry['piece'], 'harmonisation': harmonisation, 'system': entry['system'],
                    'run': entry['run'], 'rating': '', 'comment': ''}
             rows.append(row)
-        row.update(changes, time=datetime.now(timezone.utc).isoformat(timespec='seconds'))
-        write_ratings(rows)
+        row.update(changes, time=timestamp())
+        write_rows(RATINGS, COLUMNS, rows)
 
 
 def remove(participant):
-    """Deletes every row of the participant from the ratings file; the number of rows deleted."""
+    """Moves every row of the participant from the ratings file to the deleted file, with the time of the deletion; the
+    number of rows moved. The deleted file is written first, so that a crash in between leaves the rows in both files,
+    never in neither."""
     with LOCK:
-        rows = read_ratings()
-        kept = [r for r in rows if r['participant'] != participant]
-        if len(kept) < len(rows):
-            write_ratings(kept)
-    return len(rows) - len(kept)
+        rows = read_rows(RATINGS)
+        moved = [r for r in rows if r['participant'] == participant]
+        if moved:
+            deleted = timestamp()
+            write_rows(DELETED, DELETED_COLUMNS, read_rows(DELETED) + [dict(r, deleted=deleted) for r in moved])
+            write_rows(RATINGS, COLUMNS, [r for r in rows if r['participant'] != participant])
+    return len(moved)
 
 
-def write_ratings(rows):
-    """Replaces the ratings file with rows, through a temporary file so that a crash never leaves half a file. Called
-    with LOCK held."""
-    temporary = RATINGS.with_suffix('.tmp')
-    with open(temporary, 'w', newline='') as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS, restval='')
-        writer.writeheader()
-        writer.writerows(rows)
-    os.replace(temporary, RATINGS)
+def restore(participant):
+    """Moves every row of the participant from the deleted file back to the ratings file; the number of rows moved. Where
+    the participant has several rows of a harmonisation (they rated it again after the deletion, or were deleted twice),
+    the latest is kept. The ratings file is written first, for the same reason as in remove."""
+    with LOCK:
+        deleted = read_rows(DELETED)
+        moved = [r for r in deleted if r['participant'] == participant]
+        if moved:
+            rows = read_rows(RATINGS)
+            latest = {}
+            for r in moved + [r for r in rows if r['participant'] == participant]:
+                if r['harmonisation'] not in latest or r['time'] > latest[r['harmonisation']]['time']:
+                    latest[r['harmonisation']] = {column: r.get(column, '') for column in COLUMNS}
+            write_rows(RATINGS, COLUMNS, [r for r in rows if r['participant'] != participant] + list(latest.values()))
+            write_rows(DELETED, DELETED_COLUMNS, [r for r in deleted if r['participant'] != participant])
+    return len(moved)
 
 
 def admin_enabled():
@@ -154,7 +188,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not PARTICIPANT.fullmatch(participant):
                 return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
             given = {r['harmonisation']: {'rating': r['rating'], 'comment': r.get('comment', '')}
-                     for r in read_ratings() if r['participant'] == participant}
+                     for r in read_rows(RATINGS) if r['participant'] == participant}
             return self.send_json(HTTPStatus.OK, given)
         if url.path.startswith('/api/admin/'):
             if not admin_enabled():
@@ -180,7 +214,9 @@ class Handler(SimpleHTTPRequestHandler):
             if not self.logged_in():
                 return self.send_json(HTTPStatus.UNAUTHORIZED, {'error': 'login required'})
             if path == '/api/admin/delete':
-                return self.admin_delete()
+                return self.admin_move(remove)
+            if path == '/api/admin/restore':
+                return self.admin_move(restore)
         return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
 
     def rate(self):
@@ -255,25 +291,25 @@ class Handler(SimpleHTTPRequestHandler):
             SESSIONS.pop(token, None)
         return self.send_json(HTTPStatus.OK, {'ok': True}, self.session_cookie('', 0))
 
-    def admin_delete(self):
-        """Deletes a participant's ratings and comments. Any participant in the file can be deleted, including the names
-        of the first version's files, so the id is not checked against PARTICIPANT."""
+    def admin_move(self, move):
+        """Deletes or restores (move: remove or restore) the participant named in the request. Any participant in the
+        files can be, including the names of the first version's files, so the id is not checked against PARTICIPANT."""
         try:
             participant = self.read_body()['participant']
         except (ValueError, KeyError, TypeError):
             return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
         if not isinstance(participant, str):
             return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
-        removed = remove(participant)
-        if not removed:
+        moved = move(participant)
+        if not moved:
             return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'no such participant'})
-        return self.send_json(HTTPStatus.OK, {'ok': True, 'removed': removed})
+        return self.send_json(HTTPStatus.OK, {'ok': True, 'rows': moved})
 
     def admin_get(self, path):
         if path == '/api/admin/data':
             harmonisations = {h: {k: entry[k] for k in ('piece', 'system', 'run')} for h, entry in KEY.items()}
             return self.send_json(HTTPStatus.OK, {'pieces': PIECES, 'harmonisations': harmonisations,
-                                                  'ratings': read_ratings()})
+                                                  'ratings': read_rows(RATINGS), 'deleted': read_rows(DELETED)})
         if path == '/api/admin/ratings.csv':
             data = RATINGS.read_bytes() if RATINGS.exists() else (','.join(COLUMNS) + '\r\n').encode()
             self.send_response(HTTPStatus.OK)
@@ -293,13 +329,14 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
-    global RATINGS
+    global RATINGS, DELETED
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--ratings', type=Path, default=RATINGS, help='the ratings file (default: ratings.csv here)')
     args = parser.parse_args()
     RATINGS = args.ratings.resolve()
+    DELETED = RATINGS.with_name('deleted.csv')
     if not os.access(RATINGS.parent, os.W_OK):  # found now rather than at the first participant's first rating
         parser.error(f'cannot write in {RATINGS.parent}')
     server = ThreadingHTTPServer((args.host, args.port), Handler)

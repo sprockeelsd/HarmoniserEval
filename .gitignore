@@ -2,6 +2,8 @@
 # pull on the server, and must not be published). Back them up separately.
 ratings.csv
 ratings.tmp
+deleted.csv
+deleted.tmp
 .DS_Store
 __pycache__/
 # The administrator's login (ADMIN_USER, ADMIN_PASSWORD), read by docker compose: kept off GitHub.
