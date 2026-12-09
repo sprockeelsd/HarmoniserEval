@@ -10,6 +10,7 @@
 <body>
 <!-- The texts are in texts.js, in English and in French: data-text names an element's text there. -->
 <div class="topbar">
+  <a id="admin-link" class="button" href="admin/" data-text="admin"></a>
   <div id="language" role="group" aria-label="Language / Langue">
     <button data-lang="fr" lang="fr" aria-pressed="false">FR</button><span aria-hidden="true">|</span><button data-lang="en"
       lang="en" aria-pressed="false">EN</button>
@@ -24,7 +25,6 @@
     <button id="start-button" class="primary" disabled></button>
     <button id="new-participant" class="link" data-text="newParticipant" hidden></button>
     <p id="start-error" class="error"></p>
-    <p class="admin-link"><a class="button" href="admin/" data-text="admin"></a></p>
   </section>
 
   <section id="rate" hidden>
@@ -50,7 +50,6 @@
     <p id="done-text"></p>
     <button id="review" class="primary"></button>
     <button id="new-participant-done" class="link" data-text="newParticipant"></button>
-    <p class="admin-link"><a class="button" href="admin/" data-text="admin"></a></p>
   </section>
 </main>
 <script src="texts.js"></script>

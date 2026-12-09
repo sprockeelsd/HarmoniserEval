@@ -88,7 +88,7 @@ Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT lice
 
 ## The administrator page
 
-`/admin/` (the button at the bottom of the start page) shows the results so far, after a login:
+`/admin/` (the button at the top left of every page) shows the results so far, after a login:
 - for each melody, and over all of them, how the composers rated every system: each composer's score as a dot, and
   the mean and standard deviation of the composers, as a chart and as figures, with the number of composers. The scores
   are very good 5, good 4, average 3, below average 2, bad 1. Over all melodies, a composer's score is their average
