@@ -125,8 +125,10 @@ printf 'ADMIN_USER=%s\nADMIN_PASSWORD=%s\n' '<login>' '<password>' > .env
 docker compose up -d --build
 ```
 
-- The site is at `http://<the machine's address>/`: the machine's port 80 leads to the server's 8000 (the first number
-  in `compose.yaml` changes the port). An IPv6 address is written in brackets: `http://[2001:db8::1]/`.
+- The site is at https://harmonisereval.info.ucl.ac.be/ (`http://` redirects there). Caddy, a second container, serves
+  HTTPS on ports 80 and 443 and passes the requests on to the server; `Caddyfile` sets it up. It needs the certificate
+  (with its chain) and its key in `~/certificate` on the machine, as `harmonisereval.pem` and `harmonisereval.key`.
+  The certificate expires on 26 June 2027: to renew it, replace the two files and run `docker compose restart https`.
 - It starts again by itself after a crash or a reboot.
 - The ratings are in the Docker volume `ratings` (`/data/ratings.csv` in the container, and `/data/deleted.csv`), not
   in this folder, so they survive rebuilds and updates. `docker compose down -v` would delete them: never add `-v`.
@@ -136,8 +138,6 @@ docker compose up -d --build
   From another computer: `ssh <machine> "cd HarmoniserEval && docker compose exec -T rating cat /data/ratings.csv" >
   ratings.csv`.
 - `docker compose ps` says whether it runs; `docker compose logs` shows the saves and errors (without addresses).
-
-The container serves plain HTTP; for HTTPS, see below.
 
 ## Putting it online
 

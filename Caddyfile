@@ -1,0 +1,6 @@
+# Caddy, the HTTPS front of the site (compose.yaml). The certificate (with its chain) and its key are in ~/certificate
+# on the machine. Caddy logs no requests, so no visitor addresses are kept.
+harmonisereval.info.ucl.ac.be {
+	tls /certificate/harmonisereval.pem /certificate/harmonisereval.key
+	reverse_proxy rating:8000
+}

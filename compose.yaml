@@ -1,17 +1,27 @@
-# docker compose up -d --build: the rating site on port 80 of this machine (http://<its address>/), started again
-# with the machine. The ratings are in the volume "ratings", which outlives the container: never remove it (no "-v"
-# with docker compose down). See README.md, "Running it with Docker".
+# docker compose up -d --build: the rating site in HTTPS on this machine (https://<its name>/), started again with the
+# machine. The ratings are in the volume "ratings", which outlives the container: never remove it (no "-v" with
+# docker compose down). See README.md, "Running it with Docker".
 services:
   rating:
     build: .
     init: true            # passes docker's stop signal on to the server
-    ports:
-      - "80:8000"         # this machine's port 80 to the server's 8000; change the first number for another port
     volumes:
       - ratings:/data
     environment:          # the administrator's login, from the file .env next to this one (never in git)
       ADMIN_USER: ${ADMIN_USER:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    restart: unless-stopped
+
+  https:                  # Caddy: HTTPS on ports 80 and 443 (http:// redirects there), passed on to the rating server
+    image: caddy:2
+    depends_on:
+      - rating            # so that the rating server leaves port 80 before Caddy takes it
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../certificate:/certificate:ro    # the certificate and its key, outside this folder and git
     restart: unless-stopped
 
 volumes:
