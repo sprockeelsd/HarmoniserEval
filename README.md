@@ -76,13 +76,15 @@ Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT lice
 
 ## The administrator page
 
-`/admin/` shows the results so far, after a login:
+`/admin/` (the button at the bottom of the start page) shows the results so far, after a login:
 - for each melody, and over all of them, every system's mean rating with its standard deviation, as a chart and as
   figures, with the number of ratings. The scores are very good 5, good 4, average 3, below average 2, bad 1. Over all
   melodies, a system's default and info runs are shown apart when they differ on some melody, and a harmonisation that
   both runs gave counts for both, as in the comparison's tables;
 - every participant (their anonymous code), with how many harmonisations they rated, and all their ratings and
-  comments;
+  comments. The red cross next to a participant deletes all their ratings and comments, after a confirmation. This
+  cannot be undone: download `ratings.csv` first to keep a copy. A participant who goes on rating in the same browser
+  reappears with their new ratings only;
 - a link to download `ratings.csv`.
 
 The login is set on the server, never in git, by two environment variables, `ADMIN_USER` and `ADMIN_PASSWORD`. Without

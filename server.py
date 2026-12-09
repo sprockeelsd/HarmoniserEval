@@ -11,6 +11,7 @@ ADMIN_PASSWORD environment variables; without them it is disabled.
 - POST /api/admin/login             {"user", "password"}: starts a session, kept in a cookie. After 10 failed logins in
                                     10 minutes, no login is accepted until the oldest of them is 10 minutes old.
 - POST /api/admin/logout
+- POST /api/admin/delete            {"participant"}: deletes every rating and comment of that participant, for good
 - GET  /api/admin/data              the pieces, the system and run of every harmonisation, and every rating
 - GET  /api/admin/ratings.csv       the ratings file, to download
 
@@ -90,12 +91,28 @@ def record(participant, harmonisation, changes):
                    'run': entry['run'], 'rating': '', 'comment': ''}
             rows.append(row)
         row.update(changes, time=datetime.now(timezone.utc).isoformat(timespec='seconds'))
-        temporary = RATINGS.with_suffix('.tmp')
-        with open(temporary, 'w', newline='') as f:
-            writer = csv.DictWriter(f, fieldnames=COLUMNS, restval='')
-            writer.writeheader()
-            writer.writerows(rows)
-        os.replace(temporary, RATINGS)
+        write_ratings(rows)
+
+
+def remove(participant):
+    """Deletes every row of the participant from the ratings file; the number of rows deleted."""
+    with LOCK:
+        rows = read_ratings()
+        kept = [r for r in rows if r['participant'] != participant]
+        if len(kept) < len(rows):
+            write_ratings(kept)
+    return len(rows) - len(kept)
+
+
+def write_ratings(rows):
+    """Replaces the ratings file with rows, through a temporary file so that a crash never leaves half a file. Called
+    with LOCK held."""
+    temporary = RATINGS.with_suffix('.tmp')
+    with open(temporary, 'w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS, restval='')
+        writer.writeheader()
+        writer.writerows(rows)
+    os.replace(temporary, RATINGS)
 
 
 def admin_enabled():
@@ -153,10 +170,17 @@ class Handler(SimpleHTTPRequestHandler):
         path = urlparse(self.path).path
         if path == '/api/rate':
             return self.rate()
-        if path in ('/api/admin/login', '/api/admin/logout'):
+        if path.startswith('/api/admin/'):
             if not admin_enabled():
                 return self.send_json(HTTPStatus.SERVICE_UNAVAILABLE, {'error': 'no administrator login is set up'})
-            return self.admin_login() if path == '/api/admin/login' else self.admin_logout()
+            if path == '/api/admin/login':
+                return self.admin_login()
+            if path == '/api/admin/logout':
+                return self.admin_logout()
+            if not self.logged_in():
+                return self.send_json(HTTPStatus.UNAUTHORIZED, {'error': 'login required'})
+            if path == '/api/admin/delete':
+                return self.admin_delete()
         return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'unknown'})
 
     def rate(self):
@@ -230,6 +254,20 @@ class Handler(SimpleHTTPRequestHandler):
         with ADMIN_LOCK:
             SESSIONS.pop(token, None)
         return self.send_json(HTTPStatus.OK, {'ok': True}, self.session_cookie('', 0))
+
+    def admin_delete(self):
+        """Deletes a participant's ratings and comments. Any participant in the file can be deleted, including the names
+        of the first version's files, so the id is not checked against PARTICIPANT."""
+        try:
+            participant = self.read_body()['participant']
+        except (ValueError, KeyError, TypeError):
+            return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
+        if not isinstance(participant, str):
+            return self.send_json(HTTPStatus.BAD_REQUEST, {'error': 'bad request'})
+        removed = remove(participant)
+        if not removed:
+            return self.send_json(HTTPStatus.NOT_FOUND, {'error': 'no such participant'})
+        return self.send_json(HTTPStatus.OK, {'ok': True, 'removed': removed})
 
     def admin_get(self, path):
         if path == '/api/admin/data':

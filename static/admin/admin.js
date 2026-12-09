@@ -1,7 +1,8 @@
 'use strict';
 // The administrator page: the login, then the mean rating of every system on each melody and over all of them, and each
-// participant's ratings. Everything is computed here from GET api/admin/data (server.py), which answers only with the
-// session cookie that the login sets; the page itself holds no data.
+// participant's ratings, which the red cross deletes (POST api/admin/delete, after a confirmation). Everything is computed
+// here from GET api/admin/data (server.py), which answers only with the session cookie that the login sets; the page
+// itself holds no data.
 
 const SCORE = { 'very good': 5, good: 4, average: 3, 'below average': 2, bad: 1 };
 const SCALE = [[1, 'bad'], [2, 'below average'], [3, 'average'], [4, 'good'], [5, 'very good']];
@@ -199,6 +200,13 @@ if (typeof document !== 'undefined') {
       button.textContent = 'Ratings';
       button.addEventListener('click', () => showPerson(person));
       tr.insertCell().append(button);
+      const cross = document.createElement('button');
+      cross.className = 'delete';
+      cross.textContent = '✕';
+      cross.title = 'Delete this participant\'s ratings and comments';
+      cross.setAttribute('aria-label', `Delete the ratings and comments of participant ${person.code}`);
+      cross.addEventListener('click', () => deletePerson(person));
+      tr.insertCell().append(cross);
     }
     $('person').hidden = true;
   };
@@ -215,6 +223,25 @@ if (typeof document !== 'undefined') {
     data = await response.json();
     render();
     screen('dashboard');
+  };
+
+  // After the administrator confirms: deletes the participant's rows on the server, then shows the data without them (or
+  // the login, if the session has ended).
+  const deletePerson = async (person) => {
+    const question = `Delete all the data of participant ${person.code}?\n\n`
+      + `${person.rated} rating${person.rated === 1 ? '' : 's'} and ${person.comments} comment${person.comments === 1 ? '' : 's'}`
+      + ' will be deleted for good.';
+    if (!window.confirm(question)) return;
+    try {
+      const response = await fetch('../api/admin/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ participant: person.code }) });
+      if (!response.ok && response.status !== 401) {
+        window.alert(`The participant could not be deleted (error ${response.status}).`);
+      }
+      await load();
+    } catch (e) {
+      window.alert('Could not reach the server.');
+    }
   };
 
   $('login-form').addEventListener('submit', async (event) => {
