@@ -15,10 +15,12 @@ Which harmonisations, for each piece:
 How they are shown:
 - only the scored span (../scoring.md): chords are cut to it, the melody stops at its end (the rest of the bar is a
   rest), and Mendelssohn's pickup note in bar 2 is shown without a chord, as for every system;
+- four bars a line, each line starting with the number of its bar in the piece (not bar 1, as in printed scores);
 - a chord's name is written where it starts; the same chord again right after it is not written again; N.C. marks
   where no chord sounds under a melody note;
 - names are Roman numerals in the key of the piece, with the chord's quality only where the key does not imply it
-  (see DEGREES). Inversions are never shown (only the composer's chords have them).
+  (see DEGREES). Inversions are never shown (only the composer's chords have them). The cadential six-four is written
+  V64, by its bass; an applied dominant is V/x, without its seventh.
 - the names are ABC chord symbols placed below the staff: abcjs centres them on their note and spaces the notes so that
   they do not run into each other. Their slash is a division slash (∕), as abcjs would read the part after a plain slash
   as a bass note and drop it.
@@ -119,15 +121,18 @@ def written(degree, quality, mode):
 
 
 def chord_name(degree, quality, mode):
-    """A chord of our model (degree, quality) as shown: II, not IIm, in a major key; III, not bIII, in minor; V7/IV."""
+    """A chord of our model (degree, quality) as shown: II, not IIm, in a major key; III, not bIII, in minor; V/IV."""
     if degree == 'Aug6':
         return 'Aug6'
-    if degree == 'Vda':  # the cadential six-four: the tonic's notes over the dominant
-        return 'I64' + written('I', quality, mode)[1:]
+    if degree == 'Vda':  # the cadential six-four: the tonic's notes over the dominant, named by its bass
+        return 'V64' + written('I', quality, mode)[1:]
     if '/' in degree:  # an applied chord: its quality as in the key of the chord it leads to
         base, target = degree.split('/')
         target_name, target_triad, _ = DEGREES[mode][target]
-        return written(base, quality, 'major' if target_triad == 'M' else 'minor') + '/' + target_name
+        name = written(base, quality, 'major' if target_triad == 'M' else 'minor')
+        if name == 'V7':  # an applied dominant is V/V, with or without its seventh
+            name = 'V'
+        return name + '/' + target_name
     return written(degree, quality, mode)
 
 
@@ -377,7 +382,10 @@ def melody_abc(piece, melody, labels):
             out.append(' |')
             full_bars += b - BAR >= start
             out.append('\n' if full_bars and full_bars % BARS_PER_LINE == 0 and b - BAR >= start else ' ')
-    return '\n'.join(['X:1', '%%gchord below', '%%gchordfont Helvetica 14', 'M:4/4', 'L:1/32', f'K:{abc_key}']) + '\n' + ''.join(out) + '\n'
+    header = ['X:1', '%%gchord below', '%%gchordfont Helvetica 14',
+              '%%barnumbers 0', f'%%setbarnb {start // BAR + 1}',  # each line starts with its bar's number in the piece
+              'M:4/4', 'L:1/32', f'K:{abc_key}']
+    return '\n'.join(header) + '\n' + ''.join(out) + '\n'
 
 
 # ------------------------------------------------------------------ the site's data

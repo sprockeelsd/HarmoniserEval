@@ -61,7 +61,8 @@ that: `server.py`, `key.json` and `static/` are the whole site.
   chords, and one random run: the most typical of the 500, whose four scores are closest to their means (each measured
   in standard deviations). That gives 7, 7, 6 and 9 harmonisations for K279, K284, K310 and Mendelssohn (29 in all).
 - **Span:** the scored span of `Experiments/scoring.md`. Chords are cut to it, and the rest of the last bar is a rest.
-  Mendelssohn's pickup note (bar 2) is shown without a chord, the same for every system.
+  Mendelssohn's pickup note (bar 2) is shown without a chord, the same for every system. Four bars a line; each line
+  starts with the number of its bar in the piece, except bar 1.
 - **Chord names:** Roman numerals in the key, with the quality written only where the key does not imply it
   (`DEGREES` in build.py).
   - Major: II, III and VI are minor, VII is diminished. Degrees borrowed from the minor keep their flat (♭VI).
@@ -72,10 +73,11 @@ that: `server.py`, `key.json` and `static/` are the whole site.
   - A 7 means the key's seventh chord on that degree: II7 in major is a minor seventh, V7 a dominant seventh, III7 in
     minor a major seventh.
   - Applied chords take their qualities from the key of the chord they lead to, so VII°/II (C#–E–G in C major) is the
-    leading-tone triad of II, and VII°7/VI a diminished seventh.
-  - Vda, the cadential six-four, is written I64. Inversions are never shown, because only the composer's chords have
-    them. The same chord again right after itself is not written again. N.C. marks a stretch with no chord under a
-    melody note (none occurs at present).
+    leading-tone triad of II, and VII°7/VI a diminished seventh. An applied dominant is written V/V, with or without its
+    seventh.
+  - Vda, the cadential six-four, is written V64, by its bass. Inversions are never shown, because only the composer's
+    chords have them. The same chord again right after itself is not written again. N.C. marks a stretch with no chord
+    under a melody note (none occurs at present).
 - **Placement:** the names are chord symbols placed below the staff (`%%gchord below`). abcjs centres each one on its
   note and widens the spacing so that neighbours never touch. (Plain `"_text"` annotations are given no width, and they
   start at the note's left edge.) Their slash is a division slash (∕), because abcjs reads what follows a plain slash as
@@ -85,6 +87,10 @@ that: `server.py`, `key.json` and `static/` are the whole site.
   are split and tied where a chord changes under them.
 
 Notation is drawn in the browser by abcjs (`static/abcjs-basic-min.js`, MIT licence in `static/abcjs-LICENSE.md`).
+The PDF button, on the rating screen and the end page, gives a participant all the harmonisations in their own order,
+with the headings of the rating screen, so that "melody 1, harmonisation 7" means the same in the PDF and on the site.
+Each melody starts a page. The browser draws each heading and score as an image, which jsPDF puts in the file
+(`static/jspdf.umd.min.js`, version 4.2.1, MIT licence in `static/jspdf-LICENSE.md`).
 
 ## The administrator page
 

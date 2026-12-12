@@ -3,19 +3,19 @@
   "piece": "K279",
   "system": "Composer",
   "run": "",
-  "chords": "1:1 I 2:1 II 2:3 V7 2:3.5 I 2:4 II 2:4.5 V 3:1 I 4:1 II 4:3 V7 4:3.5 I 4:4 II 4:4.5 V 5:1 I 5:3 V 6:2 V7 6:3 I 7:2 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 VII°7/VI 10:4 VI 11:1 I 11:3 IV 12:1 I64 12:2 V7 12:3 I"
+  "chords": "1:1 I 2:1 II 2:3 V7 2:3.5 I 2:4 II 2:4.5 V 3:1 I 4:1 II 4:3 V7 4:3.5 I 4:4 II 4:4.5 V 5:1 I 5:3 V 6:2 V7 6:3 I 7:2 V/IV 7:3 IV 8:3 I 9:3 IV 10:1 V64 10:2 V7 10:3 VII°7/VI 10:4 VI 11:1 I 11:3 IV 12:1 V64 12:2 V7 12:3 I"
  },
  "acf5251b6f": {
   "piece": "K279",
   "system": "Harmoniser",
   "run": "default",
-  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 I 11:3 IV 12:1 I"
+  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V/IV 7:3 IV 8:3 I 9:3 IV 10:1 V64 10:2 V7 10:3 I 11:3 IV 12:1 I"
  },
  "885194f4cb": {
   "piece": "K279",
   "system": "Harmoniser",
   "run": "info",
-  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V7/IV 7:3 IV 8:3 I 9:3 IV 10:1 I64 10:2 V7 10:3 I 11:3 IV 12:1 I64 12:2 V 12:3 I"
+  "chords": "1:1 I 2:1 II 2:3 I 2:4 VII 3:1 I 4:1 II 4:3 I 4:4 VII 5:1 I 5:3 II 6:1 V7 6:3 I 7:1 V/IV 7:3 IV 8:3 I 9:3 IV 10:1 V64 10:2 V7 10:3 I 11:3 IV 12:1 V64 12:2 V 12:3 I"
  },
  "0ad1c5bc9b": {
   "piece": "K279",
@@ -45,19 +45,19 @@
   "piece": "K284",
   "system": "Composer",
   "run": "",
-  "chords": "1:1 I 2:3 VI 3:1 II 3:2 I 3:3 VI 3:4 V 4:3.5 I64 5:1.5 V 5:3.5 I64 6:1.5 V 6:3.5 I64 7:1 V7 9:1 I 9:3 VII 9:4 V7/IV 10:1 IV 10:2 V7 10:3 I 11:3 VII 11:4 I 12:1 IV 12:3 I 13:1 II7 14:1 V7/IV 15:1 IV 16:1 Aug6 17:1 V"
+  "chords": "1:1 I 2:3 VI 3:1 II 3:2 I 3:3 VI 3:4 V 4:3.5 V64 5:1.5 V 5:3.5 V64 6:1.5 V 6:3.5 V64 7:1 V7 9:1 I 9:3 VII 9:4 V/IV 10:1 IV 10:2 V7 10:3 I 11:3 VII 11:4 I 12:1 IV 12:3 I 13:1 II7 14:1 V/IV 15:1 IV 16:1 Aug6 17:1 V"
  },
  "641f1b88e6": {
   "piece": "K284",
   "system": "Harmoniser",
   "run": "default",
-  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 V 4:1 I 5:1 V 5:3 I 6:1 V 6:3 I 7:3 V 7:4 I 8:1 VI 8:3 I 9:1 V7/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
+  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 V 4:1 I 5:1 V 5:3 I 6:1 V 6:3 I 7:3 V 7:4 I 8:1 VI 8:3 I 9:1 V/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
  },
  "151b26408c": {
   "piece": "K284",
   "system": "Harmoniser",
   "run": "info",
-  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 II 4:1 V 4:3 I 5:1 V 5:3 I 6:1 V 6:3 I 7:1 II 8:1 V 9:1 I 9:3 V 9:4 V7/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
+  "chords": "1:1 I 2:3 VI 3:1 V7 3:2 I 3:3 IV 3:4 II 4:1 V 4:3 I 5:1 V 5:3 I 6:1 V 6:3 I 7:1 II 8:1 V 9:1 I 9:3 V 9:4 V/IV 10:1 IV 10:2 V7 10:3 I 12:1 IV 12:3 I 15:1 IV 16:1 Aug6 17:1 V"
  },
  "78480d9306": {
   "piece": "K284",
@@ -75,7 +75,7 @@
   "piece": "K284",
   "system": "ContextVectors",
   "run": "default, info",
-  "chords": "1:1 I 2:3 VI 3:1 VII 4:1 I 5:1 III 6:1 V 7:1 II 8:1 V 8:4 V7 9:1 I 10:1 II 10:3 VI 11:1 III 12:1 IV 12:3 I 13:1 V 14:1 I 15:1 IV 16:1 V/V 16:1.25 V7/V 17:1 V"
+  "chords": "1:1 I 2:3 VI 3:1 VII 4:1 I 5:1 III 6:1 V 7:1 II 8:1 V 8:4 V7 9:1 I 10:1 II 10:3 VI 11:1 III 12:1 IV 12:3 I 13:1 V 14:1 I 15:1 IV 16:1 V/V 17:1 V"
  },
  "952084ce92": {
   "piece": "K284",
@@ -87,13 +87,13 @@
   "piece": "K310",
   "system": "Composer",
   "run": "",
-  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:2 IV7 6:3 VII 7:1 III 7:2 III7 7:3 VI 8:2 II 8:3 I64 8:4 V7 9:1 I"
+  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:2 IV7 6:3 VII 7:1 III 7:2 III7 7:3 VI 8:2 II 8:3 V64 8:4 V7 9:1 I"
  },
  "4aadc19e98": {
   "piece": "K310",
   "system": "Harmoniser",
   "run": "default, info",
-  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:3 VII 7:1 III 7:3 VI 8:2 II 8:3 I64 8:4 V7 9:1 I"
+  "chords": "1:1 I 2:1 V7 3:1 I 4:1 V7 5:1 I 6:1 IV 6:3 VII 7:1 III 7:3 VI 8:2 II 8:3 V64 8:4 V7 9:1 I"
  },
  "3933dc5310": {
   "piece": "K310",
@@ -123,7 +123,7 @@
   "piece": "Mendelssohn",
   "system": "Composer",
   "run": "",
-  "chords": "3:1 I 3:2 V7 3:3 I 3:4 V7/V 4:1 V 4:2 V7/V 4:3 V 4:4 V7/II 5:1 II7 5:2 V7 5:3 I 5:4 IV 6:1 I64 6:3 V"
+  "chords": "3:1 I 3:2 V7 3:3 I 3:4 V/V 4:1 V 4:2 V/V 4:3 V 4:4 V/II 5:1 II7 5:2 V7 5:3 I 5:4 IV 6:1 V64 6:3 V"
  },
  "2deb0b478f": {
   "piece": "Mendelssohn",
@@ -135,7 +135,7 @@
   "piece": "Mendelssohn",
   "system": "Harmoniser",
   "run": "info",
-  "chords": "3:1 I 3:2 V7/VI 3:3 VI 3:4 V7/V 4:1 V 4:2 V7/V 4:3 V 4:4 VI 5:1 II 5:2 V 5:3 I 5:4 II 6:1 I64 6:3 V"
+  "chords": "3:1 I 3:2 V/VI 3:3 VI 3:4 V/V 4:1 V 4:2 V/V 4:3 V 4:4 VI 5:1 II 5:2 V 5:3 I 5:4 II 6:1 V64 6:3 V"
  },
  "bb71c0cd57": {
   "piece": "Mendelssohn",

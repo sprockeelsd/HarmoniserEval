@@ -43,6 +43,7 @@
       <span id="status"></span>
       <button id="next" class="primary" data-text="next"></button>
     </nav>
+    <p class="pdf-row"><button class="pdf" data-text="pdf"></button></p>
   </section>
 
   <section id="done" hidden>
@@ -50,8 +51,11 @@
     <p id="done-text"></p>
     <button id="review" class="primary"></button>
     <button id="new-participant-done" class="link" data-text="newParticipant"></button>
+    <p class="pdf-row"><button class="pdf" data-text="pdf"></button></p>
   </section>
 </main>
+<div id="pdf-score" aria-hidden="true"></div>
+<script src="jspdf.umd.min.js"></script>
 <script src="texts.js"></script>
 <script src="app.js"></script>
 </body>

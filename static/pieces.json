@@ -6,31 +6,31 @@
    "harmonisations": [
     {
      "id": "0ad1c5bc9b",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"IV\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"IV\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 |\nc4c2B2 c4e4 ^c8 d4z4 | z4d2^c2 d4f4 ^d8 e4z4 | \"I\"z4g4 c'4_b4 ^g8 a4z4 | c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | \"I\"z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"IV\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"IV\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 |\nc4c2B2 c4e4 ^c8 d4z4 | z4d2^c2 d4f4 ^d8 e4z4 | \"I\"z4g4 c'4_b4 ^g8 a4z4 | c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | \"I\"z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
     },
     {
      "id": "2d2e5113f2",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"VI\"[E8G8c8] z4c2B2 \"VII\"d2c2e2d2 f2e2g2f2 | \"III\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | [A8d8f8a8] g2f2e2d2 \"V\"c2B2c2e2 d2f2B2d2 |\n\"IV\"c4c2B2 c4e4 ^c8 d4z4 | \"VII\"z4d2^c2 d4f4 ^d8 e4z4 | \"V\"z4g4 c'4_b4 \"III\"^g8 a4z4 | c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"VI\"a2g2f2e2 e2d2e2f2 \"I\"f8 e4z4 | \"IV\"z8 G2c2e2g2 z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 \"VI\"c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"VI\"[E8G8c8] z4c2B2 \"VII\"d2c2e2d2 f2e2g2f2 | \"III\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | [A8d8f8a8] g2f2e2d2 \"V\"c2B2c2e2 d2f2B2d2 |\n\"IV\"c4c2B2 c4e4 ^c8 d4z4 | \"VII\"z4d2^c2 d4f4 ^d8 e4z4 | \"V\"z4g4 c'4_b4 \"III\"^g8 a4z4 | c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"VI\"a2g2f2e2 e2d2e2f2 \"I\"f8 e4z4 | \"IV\"z8 G2c2e2g2 z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 \"VI\"c8 z8 |]\n"
     },
     {
      "id": "2dc77068a4",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"V7\"c2B2\"I\"c2e2 \"II\"d2f2\"V\"B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"V7\"c2B2\"I\"c2e2 \"II\"d2f2\"V\"B2d2 |\n\"I\"c4c2B2 c4e4 \"V\"^c8 d4z4 | z4d2^c2 \"V7\"d4f4 \"I\"^d8 e4z4 | z4g4 \"V7∕IV\"c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I64\"a2g2f2e2 \"V7\"e2d2e2f2 \"VII°7∕VI\"f8 \"VI\"e4z4 | \"I\"z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I64\"a2g2f2e2 \"V7\"e2d2c2B2 \"I\"c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"V7\"c2B2\"I\"c2e2 \"II\"d2f2\"V\"B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"V7\"c2B2\"I\"c2e2 \"II\"d2f2\"V\"B2d2 |\n\"I\"c4c2B2 c4e4 \"V\"^c8 d4z4 | z4d2^c2 \"V7\"d4f4 \"I\"^d8 e4z4 | z4g4 \"V∕IV\"c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"V64\"a2g2f2e2 \"V7\"e2d2e2f2 \"VII°7∕VI\"f8 \"VI\"e4z4 | \"I\"z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"V64\"a2g2f2e2 \"V7\"e2d2c2B2 \"I\"c8 z8 |]\n"
     },
     {
      "id": "885194f4cb",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"II\"^c8 d4z4 | \"V7\"z4d2^c2 d4f4 \"I\"^d8 e4z4 | \"V7∕IV\"z4g4 c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I64\"a2g2f2e2 \"V7\"e2d2e2f2 \"I\"f8 e4z4 | z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I64\"a2g2f2e2 \"V\"e2d2c2B2 \"I\"c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"II\"^c8 d4z4 | \"V7\"z4d2^c2 d4f4 \"I\"^d8 e4z4 | \"V∕IV\"z4g4 c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"V64\"a2g2f2e2 \"V7\"e2d2e2f2 \"I\"f8 e4z4 | z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"V64\"a2g2f2e2 \"V\"e2d2c2B2 \"I\"c8 z8 |]\n"
     },
     {
      "id": "acf5251b6f",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"II\"^c8 d4z4 | \"V7\"z4d2^c2 d4f4 \"I\"^d8 e4z4 | \"V7∕IV\"z4g4 c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I64\"a2g2f2e2 \"V7\"e2d2e2f2 \"I\"f8 e4z4 | z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I\"a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 \"I\"c2B2c2e2 \"VII\"d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"II\"^c8 d4z4 | \"V7\"z4d2^c2 d4f4 \"I\"^d8 e4z4 | \"V∕IV\"z4g4 c'4_b4 \"IV\"^g8 a4z4 | c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"V64\"a2g2f2e2 \"V7\"e2d2e2f2 \"I\"f8 e4z4 | z8 G2c2e2g2 \"IV\"z8 A2c2f2a2 | \"I\"a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
     },
     {
      "id": "b3675f3dba",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 \"V7\"d2c2e2d2 f2e2g2f2 | \"I\"[A8d8f8a8] g2f2e2d2 \"VII\"c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 \"V7\"d2c2e2d2 f2e2g2f2 | \"I\"[A8d8f8a8] g2f2e2d2 \"VII\"c2B2c2e2 d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"VII°∕II\"^c8 d4z4 | z4d2^c2 d4f4 ^d8 \"VI\"e4z4 | z4g4 c'4_b4 ^g8 a4z4 | \"IV\"c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | z8 G2c2e2g2 z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 \"I\"c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 \"V7\"d2c2e2d2 f2e2g2f2 | \"I\"[A8d8f8a8] g2f2e2d2 \"VII\"c2B2c2e2 d2f2B2d2 | \"I\"[E8G8c8] z4c2B2 \"V7\"d2c2e2d2 f2e2g2f2 | \"I\"[A8d8f8a8] g2f2e2d2 \"VII\"c2B2c2e2 d2f2B2d2 |\n\"I\"c4c2B2 c4e4 \"VII°∕II\"^c8 d4z4 | z4d2^c2 d4f4 ^d8 \"VI\"e4z4 | z4g4 c'4_b4 ^g8 a4z4 | \"IV\"c'8 b2a2g2f2 \"I\"^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | z8 G2c2e2g2 z8 A2c2f2a2 | a2g2f2e2 e2d2c2B2 \"I\"c8 z8 |]\n"
     },
     {
      "id": "c0196612e3",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"IV\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | [A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 |\n\"I\"c4c2B2 c4e4 ^c8 d4z4 | \"IV\"z4d2^c2 d4f4 ^d8 e4z4 | \"V\"z4g4 c'4_b4 ^g8 a4z4 | \"I\"c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | \"V\"z8 G2c2e2g2 z8 A2c2f2a2 | \"I\"a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:C\n\"I\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | \"II\"[A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 | \"IV\"[E8G8c8] z4c2B2 d2c2e2d2 f2e2g2f2 | [A8d8f8a8] g2f2e2d2 c2B2c2e2 d2f2B2d2 |\n\"I\"c4c2B2 c4e4 ^c8 d4z4 | \"IV\"z4d2^c2 d4f4 ^d8 e4z4 | \"V\"z4g4 c'4_b4 ^g8 a4z4 | \"I\"c'8 b2a2g2f2 ^f8 g4z4 |\nz8 G2c2e2g2 z8 A2c2f2a2 | \"IV\"a2g2f2e2 e2d2e2f2 f8 e4z4 | \"V\"z8 G2c2e2g2 z8 A2c2f2a2 | \"I\"a2g2f2e2 e2d2c2B2 c8 z8 |]\n"
     }
    ]
   },
@@ -40,31 +40,31 @@
    "harmonisations": [
     {
      "id": "10f840f949",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"II\"G4E4 \"I\"A4F4 \"VI\"D4B,4 \"V\"E4C4 | A,8 z8 z4\"I64\"[F4d4] [F4d4][F4d4] |\n[F4d4]\"V\"[E4c4] [E8c8] z4\"I64\"[d4f4] [d4f4][d4f4] | [d4f4]\"V\"[c4e4] [c8e8] z4\"I64\"[f4a4] [f4a4][f4a4] | \"V7\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 \"VII\"[C8E8] \"V7∕IV\"[=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] \"VII\"[E8G8] \"I\"[F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\n\"II7\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"V7∕IV\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"II\"G4E4 \"I\"A4F4 \"VI\"D4B,4 \"V\"E4C4 | A,8 z8 z4\"V64\"[F4d4] [F4d4][F4d4] |\n[F4d4]\"V\"[E4c4] [E8c8] z4\"V64\"[d4f4] [d4f4][d4f4] | [d4f4]\"V\"[c4e4] [c8e8] z4\"V64\"[f4a4] [f4a4][f4a4] | \"V7\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 \"VII\"[C8E8] \"V∕IV\"[=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] \"VII\"[E8G8] \"I\"[F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\n\"II7\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"V∕IV\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "151b26408c",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"V7\"G4E4 \"I\"A4F4 \"IV\"D4B,4 \"II\"E4C4 | \"V\"A,8 z8 \"I\"z4[F4d4] [F4d4][F4d4] |\n\"V\"[F4d4][E4c4] [E8c8] \"I\"z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] \"I\"z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 \"V\"[C8E8] \"V7∕IV\"[=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"V7\"G4E4 \"I\"A4F4 \"IV\"D4B,4 \"II\"E4C4 | \"V\"A,8 z8 \"I\"z4[F4d4] [F4d4][F4d4] |\n\"V\"[F4d4][E4c4] [E8c8] \"I\"z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] \"I\"z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 \"V\"[C8E8] \"V∕IV\"[=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "1a18cfdf99",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"V\"A8 \"VI\"F8 B8 z4F4 | \"I\"G4E4 A4F4 D4B,4 E4C4 | A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"VI\"[F4d4][E4c4] [E8c8] z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"I\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"IV\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] [D8F8] z8 | \"V\"[D16F16] [E8G8] [F8A8] | \"I\"[G6-B6][G-c][G-d] [G4-c4][G4B4] [F8A8] z4f4 |\n\"VI\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"III\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"I\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"VI\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"V\"A8 \"VI\"F8 B8 z4F4 | \"I\"G4E4 A4F4 D4B,4 E4C4 | A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"VI\"[F4d4][E4c4] [E8c8] z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"I\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"IV\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] [D8F8] z8 | \"V\"[D16F16] [E8G8] [F8A8] | \"I\"[G6-B6][G-c][G-d] [G4-c4][G4B4] [F8A8] z4f4 |\n\"VI\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"III\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"I\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"VI\"[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "4e7dccee76",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"VII\"G4E4 A4F4 D4B,4 E4C4 | \"I\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"III\"[F4d4][E4c4] [E8c8] z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 \"V7\"A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"II\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"VI\"[D8F8] z8 | \"III\"[D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\n\"V\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"I\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"V∕V\"[d2-^g2]\"V7∕V\"[d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"VII\"G4E4 A4F4 D4B,4 E4C4 | \"I\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"III\"[F4d4][E4c4] [E8c8] z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 \"V7\"A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"II\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"VI\"[D8F8] z8 | \"III\"[D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\n\"V\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | \"I\"f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"V∕V\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "641f1b88e6",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"V7\"G4E4 \"I\"A4F4 \"IV\"D4B,4 \"V\"E4C4 | \"I\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"V\"[F4d4][E4c4] [E8c8] \"I\"z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] \"I\"z4[f4a4] [f4a4][f4a4] | g2f2g2a2 b2a2g2f2 \"V\"e2^d2e2f2 \"I\"g2f2e2=d2 | \"VI\"c2B2c2d2 e2d2c2B2 \"I\"A2^G2A2B2 A2=G2F2E2 |\n\"V7∕IV\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"I\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | A8 F8 \"VI\"B8 z4F4 | \"V7\"G4E4 \"I\"A4F4 \"IV\"D4B,4 \"V\"E4C4 | \"I\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"V\"[F4d4][E4c4] [E8c8] \"I\"z4[d4f4] [d4f4][d4f4] | \"V\"[d4f4][c4e4] [c8e8] \"I\"z4[f4a4] [f4a4][f4a4] | g2f2g2a2 b2a2g2f2 \"V\"e2^d2e2f2 \"I\"g2f2e2=d2 | \"VI\"c2B2c2d2 e2d2c2B2 \"I\"A2^G2A2B2 A2=G2F2E2 |\n\"V∕IV\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] \"V7\"[C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"Aug6\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"V\"[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "78480d9306",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"I\"A8 F8 \"IV\"B8 z4F4 | \"V7\"G4E4 A4F4 \"I\"D4B,4 E4C4 | A,8 z8 z4[F4d4] [F4d4][F4d4] |\n[F4d4][E4c4] \"V\"[E8c8] z4[d4f4] [d4f4][d4f4] | [d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"IV\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | [d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"I\"A8 F8 \"IV\"B8 z4F4 | \"V7\"G4E4 A4F4 \"I\"D4B,4 E4C4 | A,8 z8 z4[F4d4] [F4d4][F4d4] |\n[F4d4][E4c4] \"V\"[E8c8] z4[d4f4] [d4f4][d4f4] | [d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"IV\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"V\"c2B2c2d2 e2d2c2B2 A2^G2A2B2 A2=G2F2E2 |\n\"I\"D16 [C8E8] [=C8F8] | \"IV\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"I\"[D8F8] z8 | [D16F16] [E8G8] [F8A8] | \"IV\"[G6-B6][G-c][G-d] [G4-c4][G4B4] \"I\"[F8A8] z4f4 |\ne2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 f2d'2f2d'2 | \"IV\"g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | [d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n[e8a8c'8] z8 z16 |]\n"
     },
     {
      "id": "952084ce92",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"VI\"A8 F8 \"III\"B8 z4F4 | \"II\"G4E4 A4F4 D4B,4 E4C4 | \"VII\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"IV\"[F4d4][E4c4] [E8c8] \"V\"z4[d4f4] [d4f4][d4f4] | \"I\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"III\"c2B2c2d2 e2d2c2B2 \"V\"A2^G2A2B2 A2=G2F2E2 |\n\"VII\"D16 [C8E8] [=C8F8] | \"III\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"VI\"[D8F8] z8 | \"IV\"[D16F16] [E8G8] [F8A8] | \"I\"[G6-B6][G-c][G-d] [G4-c4][G4B4] [F8A8] z4f4 |\n\"VII\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 \"II\"f2d'2f2d'2 f2d'2f2d'2 | g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"I\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] \"IV\"[d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"VII\"[e8a8c'8] z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:D\n\"IV\"[D8F8A8d8] z8 F4E2D2 F4E2D2 | \"VI\"A8 F8 \"III\"B8 z4F4 | \"II\"G4E4 A4F4 D4B,4 E4C4 | \"VII\"A,8 z8 z4[F4d4] [F4d4][F4d4] |\n\"IV\"[F4d4][E4c4] [E8c8] \"V\"z4[d4f4] [d4f4][d4f4] | \"I\"[d4f4][c4e4] [c8e8] z4[f4a4] [f4a4][f4a4] | \"II\"g2f2g2a2 b2a2g2f2 e2^d2e2f2 g2f2e2=d2 | \"III\"c2B2c2d2 e2d2c2B2 \"V\"A2^G2A2B2 A2=G2F2E2 |\n\"VII\"D16 [C8E8] [=C8F8] | \"III\"[B,6-G6][B,-A][B,B] [C4-A4][C4G4] \"VI\"[D8F8] z8 | \"IV\"[D16F16] [E8G8] [F8A8] | \"I\"[G6-B6][G-c][G-d] [G4-c4][G4B4] [F8A8] z4f4 |\n\"VII\"e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 e2d'2e2d'2 | f2d'2f2d'2 f2d'2f2d'2 \"II\"f2d'2f2d'2 f2d'2f2d'2 | g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 g2d'2g2d'2 | \"I\"[d2-^g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] \"IV\"[d2-g2][d2d'2][d2-g2][d2d'2] [d2-g2][d2d'2][d2-g2][d2d'2] |\n\"VII\"[e8a8c'8] z8 z16 |]\n"
     }
    ]
   },
@@ -74,27 +74,27 @@
    "harmonisations": [
     {
      "id": "0f0e0692cf",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"VII\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"IV\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"VII\"[^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"I\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"IV\"c6B2 f6d2 c6e2 d6B2 |\n\"I\"e8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"VII\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"IV\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"VII\"[^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"I\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"IV\"c6B2 f6d2 c6e2 d6B2 |\n\"I\"e8 z8 z16 |]\n"
     },
     {
      "id": "3933dc5310",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"III\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | [^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | [B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"VI\"c6B2 f6d2 c6e2 d6B2 |\ne8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"III\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | [^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | [B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"VI\"c6B2 f6d2 c6e2 d6B2 |\ne8 z8 z16 |]\n"
     },
     {
      "id": "4aadc19e98",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"IV\"[^c8e8] [d4f4]z4 \"VII\"z4[G4B4] [A4=c4][B4d4] | \"III\"[B8^d8] [c4e4]z4 \"VI\"z4[F4A4] [^G4B4][A4c4] | c6B2 \"II\"f6d2 \"I64\"c6e2 \"V7\"d6B2 |\n\"I\"e8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"IV\"[^c8e8] [d4f4]z4 \"VII\"z4[G4B4] [A4=c4][B4d4] | \"III\"[B8^d8] [c4e4]z4 \"VI\"z4[F4A4] [^G4B4][A4c4] | c6B2 \"II\"f6d2 \"V64\"c6e2 \"V7\"d6B2 |\n\"I\"e8 z8 z16 |]\n"
     },
     {
      "id": "c816ee4667",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"V\"e8 e6e2 \"VII°\"e8 c6A2 | ^G8 G8- G8 d6B2 | e8 e6e2 \"III\"e4f2e2 d2c2B2A2 | \"V\"^G8 G8- G8 d6B2 |\n\"II\"[c6e6][A2c2] [c8e8] \"V\"z4[A4c4] [B4d4][c4e4] | \"I\"[^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"II\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | c6B2 f6d2 \"IV\"c6e2 d6B2 |\n\"II\"e8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"V\"e8 e6e2 \"VII°\"e8 c6A2 | ^G8 G8- G8 d6B2 | e8 e6e2 \"III\"e4f2e2 d2c2B2A2 | \"V\"^G8 G8- G8 d6B2 |\n\"II\"[c6e6][A2c2] [c8e8] \"V\"z4[A4c4] [B4d4][c4e4] | \"I\"[^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"II\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | c6B2 f6d2 \"IV\"c6e2 d6B2 |\n\"II\"e8 z8 z16 |]\n"
     },
     {
      "id": "daaf039e45",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V\"^G8 G8- G8 \"V7\"d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V\"^G8 G8- G8 \"V7\"d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | [^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"♯VIIm\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"VI\"c6B2 f6d2 c6e2 d6B2 |\n\"V\"e8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V\"^G8 G8- G8 \"V7\"d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V\"^G8 G8- G8 \"V7\"d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | [^c8e8] [d4f4]z4 z4[G4B4] [A4=c4][B4d4] | \"♯VIIm\"[B8^d8] [c4e4]z4 z4[F4A4] [^G4B4][A4c4] | \"VI\"c6B2 f6d2 c6e2 d6B2 |\n\"V\"e8 z8 z16 |]\n"
     },
     {
      "id": "db48210071",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"IV\"[^c8e8] \"IV7\"[d4f4]z4 \"VII\"z4[G4B4] [A4=c4][B4d4] | \"III\"[B8^d8] \"III7\"[c4e4]z4 \"VI\"z4[F4A4] [^G4B4][A4c4] | c6B2 \"II\"f6d2 \"I64\"c6e2 \"V7\"d6B2 |\n\"I\"e8 z8 z16 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 1\nM:4/4\nL:1/32\nK:Am\n\"I\"e8 e6e2 e8 c6A2 | \"V7\"^G8 G8- G8 d6B2 | \"I\"e8 e6e2 e4f2e2 d2c2B2A2 | \"V7\"^G8 G8- G8 d6B2 |\n\"I\"[c6e6][A2c2] [c8e8] z4[A4c4] [B4d4][c4e4] | \"IV\"[^c8e8] \"IV7\"[d4f4]z4 \"VII\"z4[G4B4] [A4=c4][B4d4] | \"III\"[B8^d8] \"III7\"[c4e4]z4 \"VI\"z4[F4A4] [^G4B4][A4c4] | c6B2 \"II\"f6d2 \"V64\"c6e2 \"V7\"d6B2 |\n\"I\"e8 z8 z16 |]\n"
     }
    ]
   },
@@ -104,39 +104,39 @@
    "harmonisations": [
     {
      "id": "01e36ead10",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"I\"A8 B4F4 G8 B4A4 | \"V\"G16 F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"I\"A8 B4F4 G8 B4A4 | \"V\"G16 F4z4 z8 |]\n"
     },
     {
      "id": "2deb0b478f",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 \"IV\"B4A4 | \"I\"G16 F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 \"IV\"B4A4 | \"I\"G16 F4z4 z8 |]\n"
     },
     {
      "id": "6579adc143",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 B4A4 | \"VI\"G16 \"II\"F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 B4A4 | \"VI\"G16 \"II\"F4z4 z8 |]\n"
     },
     {
      "id": "934781b47d",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 \"V7\"F8 \"I\"E8 \"V7∕V\"e8 | \"V\"d8 \"V7∕V\"c8 \"V\"B8 \"V7∕II\"c8 | \"II7\"A8 \"V7\"B4F4 \"I\"G8 \"IV\"B4A4 | \"I64\"G16 \"V\"F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 \"V7\"F8 \"I\"E8 \"V∕V\"e8 | \"V\"d8 \"V∕V\"c8 \"V\"B8 \"V∕II\"c8 | \"II7\"A8 \"V7\"B4F4 \"I\"G8 \"IV\"B4A4 | \"V64\"G16 \"V\"F4z4 z8 |]\n"
     },
     {
      "id": "a6c2e8d459",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"VI\"d8 c8 B8 c8 | \"I\"A8 B4F4 G8 B4A4 | \"VI\"G16 F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"VI\"d8 c8 B8 c8 | \"I\"A8 B4F4 G8 B4A4 | \"VI\"G16 F4z4 z8 |]\n"
     },
     {
      "id": "b95c24dbe1",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"IV\"G8 F8 \"VI\"E8 e8 | \"VII\"d8 c8 \"II\"B8 c8 | \"VII\"A8 B4F4 \"V\"G8 B4A4 | \"I\"G16 \"II\"F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"IV\"G8 F8 \"VI\"E8 e8 | \"VII\"d8 c8 \"II\"B8 c8 | \"VII\"A8 B4F4 \"V\"G8 B4A4 | \"I\"G16 \"II\"F4z4 z8 |]\n"
     },
     {
      "id": "bb71c0cd57",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | A8 B4F4 G8 B4A4 | \"I\"G16 F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | A8 B4F4 G8 B4A4 | \"I\"G16 F4z4 z8 |]\n"
     },
     {
      "id": "de148bb152",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 \"V7\"B4A4 | \"I\"G16 \"V\"F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 F8 E8 e8 | \"V\"d8 c8 B8 c8 | \"V7\"A8 B4F4 \"I\"G8 \"V7\"B4A4 | \"I\"G16 \"V\"F4z4 z8 |]\n"
     },
     {
      "id": "ed484549e6",
-     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 \"V7∕VI\"F8 \"VI\"E8 \"V7∕V\"e8 | \"V\"d8 \"V7∕V\"c8 \"V\"B8 \"VI\"c8 | \"II\"A8 \"V\"B4F4 \"I\"G8 \"II\"B4A4 | \"I64\"G16 \"V\"F4z4 z8 |]\n"
+     "abc": "X:1\n%%gchord below\n%%gchordfont Helvetica 14\n%%barnumbers 0\n%%setbarnb 2\nM:4/4\nL:1/32\nK:E\nA8 | \"I\"G8 \"V∕VI\"F8 \"VI\"E8 \"V∕V\"e8 | \"V\"d8 \"V∕V\"c8 \"V\"B8 \"VI\"c8 | \"II\"A8 \"V\"B4F4 \"I\"G8 \"II\"B4A4 | \"V64\"G16 \"V\"F4z4 z8 |]\n"
     }
    ]
   }

@@ -2,7 +2,8 @@
 // One harmonisation per screen, one piece after another. The pieces, and each piece's harmonisations, come in an order
 // shuffled per participant (the same on every visit, so a participant can stop and come back). A rating is saved when it
 // is chosen, a comment when the participant leaves the comment box or the screen. A participant who has rated everything
-// comes back to the end page, from which they can review and change their answers.
+// comes back to the end page, from which they can review and change their answers. The rating screen and the end page
+// both offer all the harmonisations as a PDF, in the participant's order.
 //
 // Participants are anonymous: on the first visit the browser makes a random code, keeps it (localStorage) and sends it
 // with every rating. Nothing else about them is asked or stored.
@@ -161,11 +162,15 @@ async function start(fresh) {
   if (index < 0) finish(); else show();
 }
 
+// Which melody and harmonisation an item is: "Melody 1 of 4 (C major) · harmonisation 2 of 8".
+function whereText(it) {
+  return t('where', { melody: it.p + 1, melodies: it.pieces, key: keyName(it.piece.key), harmonisation: it.i + 1,
+    harmonisations: it.count });
+}
+
 // The rating screen's header: where the participant is, and how many harmonisations they rated.
 function showWhere() {
-  const it = items[index];
-  $('where').textContent = t('where', { melody: it.p + 1, melodies: it.pieces, key: keyName(it.piece.key),
-    harmonisation: it.i + 1, harmonisations: it.count });
+  $('where').textContent = whereText(items[index]);
   $('progress').textContent = t('progress', { rated: items.length - unrated(), total: items.length });
 }
 
@@ -219,6 +224,73 @@ function finish() {
   screen('done');
 }
 
+// The PDF of all the participant's harmonisations, in their order (jsPDF): each one an image of its heading, as on the
+// rating screen, over its score as abcjs draws it; each melody starts a page. The browser draws the images, so that
+// ♭, ♯, ° and ø come out in its own fonts.
+const PAGE = { width: 210, height: 297, margin: 15, gap: 8 };  // A4, in mm
+const HEADING = 32;  // the heading's height above the score, in screen pixels
+const SCALE = 2;     // image pixels per screen pixel: sharp enough to print
+
+function loaded(image, src) {
+  return new Promise((resolve, reject) => {
+    image.onload = resolve;
+    image.onerror = reject;
+    image.src = src;
+  });
+}
+
+// One harmonisation as a PNG: {url, width, height}, the size in screen pixels.
+async function harmonisationImage(it) {
+  ABCJS.renderAbc('pdf-score', it.h.abc, { staffwidth: 900, paddingtop: 8, paddingbottom: 8, paddingleft: 0,
+    paddingright: 0 });
+  const svg = $('pdf-score').querySelector('svg');
+  const { width, height } = svg.getBoundingClientRect();
+  svg.setAttribute('width', width);
+  svg.setAttribute('height', height);
+  const score = new Image();
+  await loaded(score, 'data:image/svg+xml;charset=utf-8,'
+    + encodeURIComponent(new XMLSerializer().serializeToString(svg)));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(width * SCALE);
+  canvas.height = Math.ceil((HEADING + height) * SCALE);
+  const context = canvas.getContext('2d');
+  context.scale(SCALE, SCALE);
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, width, HEADING + height);
+  context.fillStyle = '#222';
+  context.font = '16px Helvetica, Arial, sans-serif';
+  context.fillText(whereText(it), 0, 20);
+  context.drawImage(score, 0, HEADING, width, height);
+  return { url: canvas.toDataURL('image/png'), width, height: HEADING + height };
+}
+
+async function downloadPdf(button) {
+  button.disabled = true;
+  button.textContent = t('pdfPreparing');
+  try {
+    const pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4' });
+    const width = PAGE.width - 2 * PAGE.margin;
+    let y = PAGE.margin;
+    for (const it of items) {
+      const image = await harmonisationImage(it);
+      const height = width * image.height / image.width;
+      if (y > PAGE.margin && (it.i === 0 || y + height > PAGE.height - PAGE.margin)) {
+        pdf.addPage();
+        y = PAGE.margin;
+      }
+      pdf.addImage(image.url, 'PNG', PAGE.margin, y, width, height, undefined, 'FAST');
+      y += height + PAGE.gap;
+    }
+    pdf.save('harmonisations.pdf');
+  } catch (e) {
+    alert(t('pdfFailed'));
+  } finally {
+    $('pdf-score').textContent = '';
+    button.disabled = false;
+    button.textContent = t('pdf');
+  }
+}
+
 async function rate(rating) {
   const it = items[index];
   showChoice(rating);
@@ -253,6 +325,7 @@ $('comment').addEventListener('blur', saveComment);
 $('prev').addEventListener('click', () => go(index - 1));
 $('next').addEventListener('click', () => go(index + 1));
 $('review').addEventListener('click', () => go(unrated() ? firstUnrated() : 0));
+for (const b of document.querySelectorAll('button.pdf')) b.addEventListener('click', () => downloadPdf(b));
 document.addEventListener('keydown', (event) => {
   const typing = ['INPUT', 'TEXTAREA'].includes(event.target.tagName);
   if ($('rate').hidden || typing || event.metaKey || event.ctrlKey || event.altKey) return;
